@@ -14,7 +14,7 @@ export function useScrollPosition(threshold: number = 0.95) {
   const lenis = useLenis();
 
   useEffect(() => {
-    return subscribeScroll(lenis ?? undefined, (scrollY) => {
+    return subscribeScroll(lenis, (scrollY) => {
       const windowHeight = window.innerHeight;
       const documentHeight = document.documentElement.scrollHeight;
       const scrollPercentage = (scrollY + windowHeight) / documentHeight;

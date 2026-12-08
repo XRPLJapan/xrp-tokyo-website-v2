@@ -204,7 +204,6 @@ function GiveawayDialogContent({
                       sizes="(max-width: 640px) 150px, 170px"
                       className="relative w-[140px] sm:w-[160px] h-auto"
                       style={{ width: "auto", height: "auto" }}
-                      priority
                     />
                   </motion.div>
                 </motion.div>

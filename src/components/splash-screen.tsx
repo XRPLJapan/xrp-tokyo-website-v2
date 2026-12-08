@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 import { useSplash } from "@/contexts/splash-context";
 import { getFadeInAnimation } from "@/lib/utils/animation";
 import { motion } from "motion/react";
-import { HeroNeonSvg } from "@/components/hero/hero-neon-svg";
+import { BRAND_STROKE, HeroNeonSvg } from "@/components/hero/hero-neon-svg";
 
 export function SplashScreen() {
   const [isVisible, setIsVisible] = useState(true);
@@ -58,7 +58,7 @@ export function SplashScreen() {
               dominantBaseline="middle"
               textAnchor="middle"
               fill="none"
-              stroke="#e81111"
+              stroke={BRAND_STROKE}
               strokeWidth="2"
               style={{
                 fontSize: "45px",

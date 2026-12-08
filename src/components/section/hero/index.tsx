@@ -2,7 +2,7 @@
 
 import { useRef, useLayoutEffect, useState } from "react";
 import { motion } from "motion/react";
-import { HeroNeonSvg } from "@/components/hero/hero-neon-svg";
+import { BRAND_STROKE, HeroNeonSvg } from "@/components/hero/hero-neon-svg";
 import { EVENT_INFO } from "@/lib/constants";
 import { trackTicketButtonClick } from "@/lib/gtag";
 import { SECTION_STYLES } from "@/lib/styles/common";
@@ -52,7 +52,7 @@ export function Hero() {
             dominantBaseline="middle"
             textAnchor="middle"
             fill="none"
-            stroke="#e81111"
+            stroke={BRAND_STROKE}
             strokeWidth="2"
             className="text-[18px] md:text-[20px] font-bold"
             style={{

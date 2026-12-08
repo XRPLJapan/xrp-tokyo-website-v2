@@ -1,5 +1,6 @@
 import type { Speaker } from "@/config/speakers";
 import type { Locale } from "@/lib/constants";
+import { pickLocalizedString } from "@/lib/i18n-fields";
 
 export type SpeakerDisplayFields = {
   name: string;
@@ -13,12 +14,9 @@ export function getSpeakerDisplayFields(
   speaker: Speaker,
   locale: string,
 ): SpeakerDisplayFields {
-  const name =
-    locale === "ja" && speaker.nameJa ? speaker.nameJa : speaker.name;
-  const role =
-    locale === "ja" && speaker.roleJa ? speaker.roleJa : speaker.role;
-  const company =
-    locale === "ja" && speaker.companyJa ? speaker.companyJa : speaker.company;
+  const name = pickLocalizedString(locale, speaker.name, speaker.nameJa);
+  const role = pickLocalizedString(locale, speaker.role, speaker.roleJa);
+  const company = pickLocalizedString(locale, speaker.company, speaker.companyJa);
   const bio =
     locale === "en" && speaker.bio_en ? speaker.bio_en : speaker.bio;
   return { name, role, company, bio };
@@ -34,7 +32,7 @@ export type AgendaSpeakerProfile = {
 /** Build name → profile map from site speakers + agenda-only overrides */
 export function buildSpeakerProfileMap(
   speakers: Speaker[],
-  locale: Locale | string,
+  locale: Locale,
   overrides: Record<string, AgendaSpeakerProfile> = {},
 ): Map<string, AgendaSpeakerProfile> {
   const map = new Map<string, AgendaSpeakerProfile>();

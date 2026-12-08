@@ -3,9 +3,9 @@
 import { motion } from "motion/react";
 import type { CSSProperties, ReactNode, Ref } from "react";
 
-const BRAND_STROKE = "#e81111";
+export const BRAND_STROKE = "#e81111";
 
-export const NEON_PARTICLES = Array.from({ length: 20 }, (_, i) => ({
+const NEON_PARTICLES = Array.from({ length: 20 }, (_, i) => ({
   id: i,
   x: (i - 10) * 12 * ((i % 3) + 1),
   y: (i - 10) * 10 * ((i % 4) + 1),
