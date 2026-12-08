@@ -23,7 +23,7 @@ export async function HighlightsSection() {
           <div className="relative w-full overflow-hidden transition-transform duration-500 ease-out md:hover:scale-105">
             <div className="block md:hidden">
               <Image
-                src="/agenda-mobile.jpeg"
+                src="/images/highlights/agenda-mobile.webp"
                 alt={t("title")}
                 width={800}
                 height={1200}
@@ -33,7 +33,7 @@ export async function HighlightsSection() {
             </div>
             <div className="hidden md:block">
               <Image
-                src="/highlights.jpg"
+                src="/images/highlights/highlights.webp"
                 alt={t("title")}
                 width={1920}
                 height={800}

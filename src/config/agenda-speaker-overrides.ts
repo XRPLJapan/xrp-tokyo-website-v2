@@ -7,6 +7,6 @@ export const AGENDA_SPEAKER_OVERRIDES: Record<string, AgendaSpeakerProfile> = {
     name: "VIP After Party",
     role: "Limited attendance. Prior approval required.",
     company: EVENT_INFO.vipAfterPartyUrl,
-    image: "/speakers/partyimg.png",
+    image: "/speakers/vip-after-party.webp",
   },
 };

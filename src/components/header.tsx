@@ -73,7 +73,7 @@ export function Header() {
         {/* ブランド */}
         <Link href="/" className="flex items-center max-w-[210px] xl:max-w-none shrink-0" aria-label="XRP Tokyo 2026">
           <Image
-            src="/logo-dark.svg"
+            src="/images/brand/logo-dark.svg"
             alt="XRP Tokyo 2026"
             width={140}
             height={24}
