@@ -4,7 +4,6 @@ import { AgendaHero } from "@/components/agenda/agenda-hero";
 import { AgendaSessionRow } from "@/components/agenda/agenda-session-row";
 import { AGENDA_SPEAKER_OVERRIDES } from "@/config/agenda-speaker-overrides";
 import { AGENDA_ITEMS } from "@/config/agenda";
-import type { Locale } from "@/lib/constants";
 import { getServerLocale } from "@/lib/locale-server";
 import { getMetadata } from "@/lib/metadata";
 import { buildSpeakerProfileMap } from "@/lib/speakers";
@@ -28,9 +27,11 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function AgendaPage() {
-  const locale = await getServerLocale();
-  const t = await getTranslations("agenda");
-  const { speakers } = await loadSiteData();
+  const [locale, t, { speakers }] = await Promise.all([
+    getServerLocale(),
+    getTranslations("agenda"),
+    loadSiteData(),
+  ]);
   const speakerMap = buildSpeakerProfileMap(
     speakers,
     locale,
@@ -45,17 +46,7 @@ export default async function AgendaPage() {
       )}
     >
       <div className="mx-auto max-w-6xl">
-        <AgendaHero
-          floorNumbers={t("floorNumbers")}
-          floor={t("floor")}
-          dayTimeLine1={t("dayTimeLine1")}
-          dayTimeLine2={t("dayTimeLine2")}
-          eventDate={t("eventDate")}
-          eventTime={t("eventTime")}
-          vipAfterParty={t("vipAfterParty")}
-          vipTime={t("vipTime")}
-          title={t("title")}
-        />
+        <AgendaHero />
 
         <p
           className={cn(
@@ -71,7 +62,7 @@ export default async function AgendaPage() {
             <AgendaSessionRow
               key={`${item.time}-${item.title}-${itemIndex}`}
               item={item}
-              locale={locale as Locale}
+              locale={locale}
               speakerMap={speakerMap}
               moderatorLabel={t("moderator")}
             />

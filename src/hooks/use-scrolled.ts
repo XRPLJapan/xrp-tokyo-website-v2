@@ -14,7 +14,7 @@ export function useScrolled(threshold: number = 100) {
   const lenis = useLenis();
 
   useEffect(() => {
-    return subscribeScroll(lenis ?? undefined, (scrollY) => {
+    return subscribeScroll(lenis, (scrollY) => {
       setIsScrolled(scrollY > threshold);
     });
   }, [lenis, threshold]);

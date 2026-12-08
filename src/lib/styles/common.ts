@@ -62,14 +62,14 @@ export const AGENDA_STYLES = {
     "border-2 border-agenda-gold rounded-lg bg-black/20 shadow-[0_0_10px_rgba(212,175,55,0.2)]",
 } as const;
 
+const VIP_GOLD_GRADIENT = "bg-gradient-to-r from-[#c89b3c] via-[#f6d365] to-[#b8860b]";
+
 /** VIP / ゴールドアクセント（レッドカーペット・CTA等） */
 export const VIP_STYLES = {
   gradientText:
-    "bg-gradient-to-r from-[#c89b3c] via-[#f6d365] to-[#b8860b] bg-clip-text text-transparent",
-  ctaButton:
-    "bg-gradient-to-r from-[#c89b3c] via-[#f6d365] to-[#b8860b] text-black shadow-[0_0_18px_rgba(246,211,101,0.35)] transition-all duration-300 hover:scale-105 hover:shadow-[0_0_28px_rgba(246,211,101,0.6)]",
-  ctaButtonLarge:
-    "bg-gradient-to-r from-[#c89b3c] via-[#f6d365] to-[#b8860b] shadow-[0_0_20px_rgba(246,211,101,0.4)] transition-all duration-300 hover:scale-105 hover:shadow-[0_0_30px_rgba(246,211,101,0.7)]",
+    `${VIP_GOLD_GRADIENT} bg-clip-text text-transparent`,
+  ctaButton: `${VIP_GOLD_GRADIENT} text-black shadow-[0_0_18px_rgba(246,211,101,0.35)] transition-all duration-300 hover:scale-105 hover:shadow-[0_0_28px_rgba(246,211,101,0.6)]`,
+  ctaButtonLarge: `${VIP_GOLD_GRADIENT} shadow-[0_0_20px_rgba(246,211,101,0.4)] transition-all duration-300 hover:scale-105 hover:shadow-[0_0_30px_rgba(246,211,101,0.7)]`,
   ctaFocus:
     "focus:outline-none focus:ring-2 focus:ring-[#f6d365]/70 focus:ring-offset-2 focus:ring-offset-black",
   statLabel: "text-[#fbc500]",

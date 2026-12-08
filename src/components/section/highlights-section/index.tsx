@@ -1,7 +1,6 @@
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import { BRAND_STYLES, SECTION_STYLES } from "@/lib/styles/common";
-import { cn } from "@/lib/utils";
 
 export async function HighlightsSection() {
   const t = await getTranslations("highlightsSection");
@@ -21,18 +20,13 @@ export async function HighlightsSection() {
         </div>
 
         <div className="relative mt-12 w-full mx-auto">
-          <div
-            className={cn(
-              "relative w-full overflow-hidden transition-transform duration-500 ease-out md:hover:scale-105",
-            )}
-          >
+          <div className="relative w-full overflow-hidden transition-transform duration-500 ease-out md:hover:scale-105">
             <div className="block md:hidden">
               <Image
                 src="/agenda-mobile.jpeg"
                 alt={t("title")}
                 width={800}
                 height={1200}
-                priority
                 sizes="100vw"
                 className="w-full h-auto object-cover"
               />
@@ -43,7 +37,6 @@ export async function HighlightsSection() {
                 alt={t("title")}
                 width={1920}
                 height={800}
-                priority
                 sizes="100vw"
                 className="w-full h-auto object-cover md:object-center"
               />

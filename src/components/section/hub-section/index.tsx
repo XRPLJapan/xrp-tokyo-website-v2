@@ -22,7 +22,7 @@ function HubImages() {
     <div className="relative">
       <div className="grid grid-cols-2 lg:grid-cols-[1.1fr_1fr] grid-rows-2 gap-4">
         <div className="col-span-2">
-          <HubImageFrame aspect="aspect-[16/9]">
+          <HubImageFrame className="aspect-[16/9]">
             <Image
               src="/hub1.png"
               alt="Conference hall"
@@ -34,7 +34,7 @@ function HubImages() {
           </HubImageFrame>
         </div>
 
-        <HubImageFrame aspect="aspect-[4/3]">
+        <HubImageFrame className="aspect-[4/3]">
           <Image
             src="/hub2.png"
             alt="Venue"
@@ -44,7 +44,7 @@ function HubImages() {
           />
         </HubImageFrame>
 
-        <HubImageFrame aspect="aspect-[4/3]">
+        <HubImageFrame className="aspect-[4/3]">
           <Image
             src="/hub3.png"
             alt="Community"
@@ -168,7 +168,7 @@ export function HubSection({ variant = "textLeft" }: HubSectionProps) {
           <div className="order-2 lg:order-1">
             <div className="grid grid-cols-2 gap-4">
               <div className="col-span-2">
-                <HubImageFrame aspect="aspect-[16/9]">
+                <HubImageFrame className="aspect-[16/9]">
                   <Image
                     src="/redcarpet1img.webp"
                     alt="Red carpet wall"
@@ -179,7 +179,7 @@ export function HubSection({ variant = "textLeft" }: HubSectionProps) {
                 </HubImageFrame>
               </div>
 
-              <HubImageFrame aspect="aspect-[4/3]">
+              <HubImageFrame className="aspect-[4/3]">
                 <Image
                   src="/rcarpet2.png"
                   alt="Networking"
@@ -189,7 +189,7 @@ export function HubSection({ variant = "textLeft" }: HubSectionProps) {
                 />
               </HubImageFrame>
 
-              <HubImageFrame aspect="aspect-[4/3]">
+              <HubImageFrame className="aspect-[4/3]">
                 <Image
                   src="/rcarpet3.png"
                   alt="VIP after party"
