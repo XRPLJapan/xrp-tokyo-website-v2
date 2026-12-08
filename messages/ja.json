@@ -16,7 +16,18 @@
     "presents": "XRPL Japan presents",
     "title": "アジア最大級の XRP カンファレンス、",
     "titleAccent": "東京で。",
-    "lead": "XRP Ledger の決済・RWA・DeFi を、開発者・企業・投資家が語り合う。日程・会場・チケットは決まり次第お知らせします。"
+    "lead": "XRP Ledger の決済・RWA・DeFi を、開発者・企業・投資家が語り合う。詳細は決まり次第お知らせします。",
+    "status": {
+      "label": "開催情報",
+      "edition": "開催",
+      "editionValue": "{year} 年・東京",
+      "planningSuffix": "（計画中）",
+      "dates": "日程",
+      "venue": "会場",
+      "tickets": "チケット",
+      "tba": "未定",
+      "onSale": "販売中"
+    }
   },
   "recap": {
     "kicker": "2026 Recap",

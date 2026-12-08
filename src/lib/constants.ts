@@ -6,20 +6,27 @@
  * 今回（2027）の開催情報。未確定の項目は null にしておき、確定したらここだけ書き換える。
  * - startDateIso / endDateIso が null の間は JSON-LD（Event）を出力しない
  * - ticketUrl が null の間はチケット CTA の代わりに X フォロー CTA を出す（src/components/primary-cta-link.tsx）
+ * - confirmed / startDateIso / venue / ticketUrl はトップの状態一覧（src/components/section/hero/event-status.tsx）にも出る。null の項目は「未定」
  */
 export const EVENT_INFO: {
   year: number;
+  /** 開催そのものが確定したら true。false の間は「計画中」と出す */
+  confirmed: boolean;
   startDateIso: string | null;
   endDateIso: string | null;
   location: string;
+  /** 会場名（例: "八芳園"）。未定なら null */
+  venue: string | null;
   locationUrl: string | null;
   host: string;
   ticketUrl: string | null;
 } = {
   year: 2027,
+  confirmed: false,
   startDateIso: null,
   endDateIso: null,
   location: "東京",
+  venue: null,
   locationUrl: null,
   host: "XRPL Japan",
   ticketUrl: null,

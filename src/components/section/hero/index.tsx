@@ -4,6 +4,7 @@ import type { CSSProperties } from "react";
 import { SealMark } from "@/components/brand/seal-mark";
 import { Sentences } from "@/components/layout/sentences";
 import { PrimaryCtaLink } from "@/components/primary-cta-link";
+import { EventStatus } from "@/components/section/hero/event-status";
 import { EVENT_INFO } from "@/lib/constants";
 import { toKanjiYear } from "@/lib/kanji-year";
 import { BUTTON_STYLES, SECTION_STYLES } from "@/lib/styles/common";
@@ -89,6 +90,9 @@ export async function Hero() {
           >
             <Sentences text={t("lead")} />
           </p>
+          <div style={delay(0.46)} className="enter-rise mt-8 lg:mt-10">
+            <EventStatus />
+          </div>
           <div
             style={delay(0.5)}
             className="enter-rise mt-8 flex flex-col gap-3 sm:flex-row lg:mt-10"

@@ -16,7 +16,18 @@
     "presents": "XRPL Japan presents",
     "title": "Asia's largest XRP conference, ",
     "titleAccent": "in Tokyo.",
-    "lead": "Developers, companies and investors meet to talk payments, RWA and DeFi on the XRP Ledger. Dates, venue and tickets will be announced soon."
+    "lead": "Developers, companies and investors meet to talk payments, RWA and DeFi on the XRP Ledger. Details will be announced as they are confirmed.",
+    "status": {
+      "label": "Event details",
+      "edition": "Edition",
+      "editionValue": "{year}, Tokyo",
+      "planningSuffix": " (in planning)",
+      "dates": "Dates",
+      "venue": "Venue",
+      "tickets": "Tickets",
+      "tba": "TBA",
+      "onSale": "On sale"
+    }
   },
   "recap": {
     "kicker": "2026 Recap",
