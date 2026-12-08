@@ -1,19 +1,16 @@
+import { Geist, Geist_Mono, Shippori_Mincho } from "next/font/google";
 import { Suspense } from "react";
-import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import { Header } from "@/components/header";
-import { LenisProvider } from "@/components/lenis-provider";
-import { SplashScreen } from "@/components/splash-screen";
-import { SplashContextProvider } from "@/contexts/splash-context";
-import { GiveawayDialogProvider } from "@/components/giveaway-dialog";
-import { NextIntlClientProvider } from "next-intl";
-import { StructuredData } from "@/components/structured-data";
 import Script from "next/script";
+import { NextIntlClientProvider } from "next-intl";
+import { GiveawayDialogProvider } from "@/components/giveaway-dialog";
 import { GoogleAnalyticsPageView } from "@/components/google-analytics";
+import { Header } from "@/components/header";
 import { LocaleInitializer } from "@/components/locale-initializer";
+import { StructuredData } from "@/components/structured-data";
 import { GOOGLE_ADS_CONVERSION_ID } from "@/lib/gtag";
-import { getMetadata } from "@/lib/metadata";
 import { getServerLocale } from "@/lib/locale-server";
+import { getMetadata } from "@/lib/metadata";
 
 const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
 
@@ -25,6 +22,14 @@ const geistSans = Geist({
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+});
+
+// 縦組みの「東京」などに使う明朝。日本語の字形は unicode-range で必要な分だけ読まれる
+const shipporiMincho = Shippori_Mincho({
+  variable: "--font-shippori-mincho",
+  weight: ["500", "800"],
+  subsets: ["latin"],
+  display: "swap",
 });
 
 export async function generateMetadata() {
@@ -68,7 +73,7 @@ export default async function RootLayout({
         )}
       </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} ${shipporiMincho.variable} antialiased`}
         suppressHydrationWarning
       >
         {GA_MEASUREMENT_ID && (
@@ -78,17 +83,12 @@ export default async function RootLayout({
         )}
         <LocaleInitializer />
         <StructuredData />
-        <SplashContextProvider>
-          <LenisProvider>
-            <NextIntlClientProvider locale={locale} messages={messages}>
-              <GiveawayDialogProvider>
-                <SplashScreen />
-                <Header />
-                {children}
-              </GiveawayDialogProvider>
-            </NextIntlClientProvider>
-          </LenisProvider>
-        </SplashContextProvider>
+        <NextIntlClientProvider locale={locale} messages={messages}>
+          <GiveawayDialogProvider>
+            <Header />
+            {children}
+          </GiveawayDialogProvider>
+        </NextIntlClientProvider>
       </body>
     </html>
   );

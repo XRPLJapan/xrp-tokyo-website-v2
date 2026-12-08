@@ -1,43 +1,58 @@
 "use client";
-import { createContext, useContext, useEffect, useState, useCallback } from "react";
-import Image from "next/image";
-import { usePathname } from "next/navigation";
-import { useTranslations } from "next-intl";
 import { AnimatePresence, motion } from "motion/react";
-import { useSplash } from "@/contexts/splash-context";
-import { cn } from "@/lib/utils";
+import Image from "next/image";
+import { useTranslations } from "next-intl";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useState,
+} from "react";
 import { BRAND_STYLES } from "@/lib/styles/common";
+import { cn } from "@/lib/utils";
 
 type GiveawayDialogContextType = {
   openDialog: () => void;
 };
 
-const GiveawayDialogContext = createContext<GiveawayDialogContextType | undefined>(undefined);
+const GiveawayDialogContext = createContext<
+  GiveawayDialogContextType | undefined
+>(undefined);
 
 export function useGiveawayDialog() {
   const context = useContext(GiveawayDialogContext);
   if (context === undefined) {
-    throw new Error("useGiveawayDialog must be used within GiveawayDialogProvider");
+    throw new Error(
+      "useGiveawayDialog must be used within GiveawayDialogProvider",
+    );
   }
   return context;
 }
 
-export function GiveawayDialogProvider({ children }: { children: React.ReactNode }) {
-  const pathname = usePathname();
-  const { isSplashComplete } = useSplash();
+/** 2026 のお礼ダイアログを開くテキストリンク（フッター用） */
+export function GiveawayLink({ label }: { label: string }) {
+  const { openDialog } = useGiveawayDialog();
+  return (
+    <button
+      type="button"
+      onClick={openDialog}
+      className="link-draw w-fit pb-0.5 text-left text-ink-muted transition-colors hover:text-foreground"
+    >
+      {label}
+    </button>
+  );
+}
+
+export function GiveawayDialogProvider({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   const [isOpen, setIsOpen] = useState(false);
-  const suppressGiveawayOnThisPage = pathname === "/agenda";
 
-  useEffect(() => {
-    if (!isSplashComplete || suppressGiveawayOnThisPage) return;
-    const timer = setTimeout(() => setIsOpen(true), 500);
-    return () => clearTimeout(timer);
-  }, [isSplashComplete, suppressGiveawayOnThisPage]);
-
-  const openDialog = useCallback(() => {
-    if (suppressGiveawayOnThisPage) return;
-    setIsOpen(true);
-  }, [suppressGiveawayOnThisPage]);
+  // 2026 開催後のお礼メッセージ。2027 サイトでは自動では開かず、フッターのリンクからのみ開く
+  const openDialog = useCallback(() => setIsOpen(true), []);
   const handleClose = useCallback(() => {
     setIsOpen(false);
   }, []);
@@ -45,10 +60,7 @@ export function GiveawayDialogProvider({ children }: { children: React.ReactNode
   return (
     <GiveawayDialogContext.Provider value={{ openDialog }}>
       {children}
-      <GiveawayDialogContent
-        isOpen={isOpen && !suppressGiveawayOnThisPage}
-        onClose={handleClose}
-      />
+      <GiveawayDialogContent isOpen={isOpen} onClose={handleClose} />
     </GiveawayDialogContext.Provider>
   );
 }
@@ -100,7 +112,9 @@ function GiveawayDialogContent({
   // ESC key
   useEffect(() => {
     if (!isOpen) return;
-    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
   }, [isOpen, onClose]);
@@ -124,7 +138,6 @@ function GiveawayDialogContent({
           <div
             key="scroll-container"
             className="fixed inset-0 z-[9999] overflow-y-auto overscroll-y-contain [-webkit-overflow-scrolling:touch]"
-            data-lenis-prevent=""
           >
             <div
               className="flex min-h-full items-center justify-center p-4 py-8"
@@ -137,9 +150,8 @@ function GiveawayDialogContent({
                   "overflow-y-auto overflow-x-hidden overscroll-y-contain touch-pan-y [-webkit-overflow-scrolling:touch]",
                   "rounded-3xl",
                   "shadow-[0_8px_16px_-4px_rgba(232,17,17,0.15),0_24px_60px_-8px_rgba(232,17,17,0.2),0_0_0_1px_rgba(232,17,17,0.08)]",
-                  "bg-white"
+                  "bg-white",
                 )}
-                data-lenis-prevent=""
                 role="dialog"
                 aria-modal="true"
                 onClick={(e) => e.stopPropagation()}
@@ -168,7 +180,10 @@ function GiveawayDialogContent({
                   {/* Thank You badge */}
                   <motion.div
                     variants={itemVariants}
-                    className={cn("relative mb-5 px-5 py-1", BRAND_STYLES.giveawayBadge)}
+                    className={cn(
+                      "relative mb-5 px-5 py-1",
+                      BRAND_STYLES.giveawayBadge,
+                    )}
                   >
                     <span className={BRAND_STYLES.giveawayBadgeText}>
                       {t("kicker")}
@@ -216,7 +231,10 @@ function GiveawayDialogContent({
                   animate="visible"
                 >
                   {/* Bilingual title */}
-                  <motion.div variants={itemVariants} className="text-center mb-5">
+                  <motion.div
+                    variants={itemVariants}
+                    className="text-center mb-5"
+                  >
                     <h2 className="text-[21px] sm:text-[23px] font-bold tracking-tight text-zinc-900 leading-snug">
                       {t("title")}
                     </h2>
@@ -232,7 +250,9 @@ function GiveawayDialogContent({
                     aria-hidden="true"
                   >
                     <div className="flex-1 h-px bg-gradient-to-r from-transparent to-zinc-200" />
-                    <div className={cn("w-1.5 h-1.5", BRAND_STYLES.giveawayDot)} />
+                    <div
+                      className={cn("w-1.5 h-1.5", BRAND_STYLES.giveawayDot)}
+                    />
                     <div className="flex-1 h-px bg-gradient-to-l from-transparent to-zinc-200" />
                   </motion.div>
 
@@ -263,7 +283,10 @@ function GiveawayDialogContent({
                     {t("messageAlt")}
                   </motion.p>
 
-                  <motion.div variants={itemVariants} className="text-center mb-7">
+                  <motion.div
+                    variants={itemVariants}
+                    className="text-center mb-7"
+                  >
                     <p className="text-[13.5px] font-semibold text-zinc-800 tracking-wide">
                       {t("closing")}
                     </p>
@@ -283,11 +306,13 @@ function GiveawayDialogContent({
                       "text-[13px] font-medium tracking-wide",
                       "transition-colors duration-200",
                       "hover:bg-zinc-700",
-                      "focus:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400"
+                      "focus:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400",
                     )}
                   >
                     <span>{t("close")}</span>
-                    <span className="text-zinc-500 text-[12px]">/ {t("closeAlt")}</span>
+                    <span className="text-zinc-500 text-[12px]">
+                      / {t("closeAlt")}
+                    </span>
                   </motion.button>
                 </motion.div>
               </motion.div>

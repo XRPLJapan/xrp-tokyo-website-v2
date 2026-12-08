@@ -1,92 +1,63 @@
 {
   "header": {
-    "sponsor": "Join us",
-    "getTicket": "Get Ticket",
-    "openMenu": "Open menu",
+    "home": "XRP Tokyo home",
     "followOnX": "Follow on X",
     "selectLanguage": "Select language",
-    "giveaway": "Thank You",
-    "about": "About",
-    "agenda": "Agenda",
-    "highlights": "Highlights",
-    "speakers": "Speakers",
-    "sponsors": "Sponsors"
+    "recap": "2026 Recap"
+  },
+  "cta": {
+    "getTicket": "Get tickets",
+    "followUpdates": "Get updates on X",
+    "becomeSponsor": "Ask about sponsorship",
+    "seeRecap": "See the 2026 recap"
   },
   "hero": {
-    "getTicket": "Get Ticket"
-  },
-  "eventOverview": {
-    "title": "About",
-    "heading": {
-      "line1": "Asia's Largest XRP Conference",
-      "line2Before": "Experience the infinite possibilities of XRP",
-      "glitchWord": "experience",
-      "line2After": "."
-    },
-    "content": {
-      "paragraph1": "XRP Tokyo 2026 is Japan's premier XRP & Web3 conference representing Asia.",
-      "paragraph2": "This event is held as an official event of TEAMZ Web3/AI Summit 2026, bringing together leaders, developers, investors, companies, and community members from Japan and around the world who are driving the XRP and XRP Ledger ecosystem.",
-      "paragraph3": "XRP Tokyo 2026 is a milestone event for the XRP community in Japan's Web3 scene."
+    "comingSoon": "Coming Soon",
+    "presents": "XRPL Japan presents",
+    "title": "Asia's largest XRP conference, ",
+    "titleAccent": "in Tokyo.",
+    "lead": "Developers, companies and investors meet to talk payments, RWA and DeFi on the XRP Ledger. Details will be announced as they are confirmed.",
+    "status": {
+      "label": "Event details",
+      "edition": "Edition",
+      "editionValue": "{year}, Tokyo",
+      "planningSuffix": " (in planning)",
+      "dates": "Dates",
+      "venue": "Venue",
+      "tickets": "Tickets",
+      "tba": "TBA",
+      "onSale": "On sale"
     }
   },
-  "hubSection": {
-    "heading": {
-      "line1": "Tokyo as a Hub.",
-      "line2": "Web3 Momentum.",
-      "line3": "On-Chain Future."
-    },
-    "subheading": "Asia's fastest-growing XRP-focused blockchain conferences",
-    "description": "XRP Tokyo is a global conference focused on the XRP Ledger ecosystem, institutional blockchain adoption, and real-world on-chain use cases.",
+  "recap": {
+    "kicker": "2026 Recap",
+    "title": "XRP Tokyo 2026 in review",
+    "lead": "April 7, 2026 at Happo-en, Tokyo. From the morning keynotes to the VIP after party, more than 3,000 people joined us.",
+    "mark": "記録",
     "stats": {
       "attendees": "Attendees",
-      "sessions": "Sessions",
-      "sponsors": "Sponsors"
+      "speakers": "Speakers",
+      "sponsors": "Sponsors and partners"
+    },
+    "alt": {
+      "crowd": "Guests gathered at the VIP after party",
+      "conversation": "Two guests talking with drinks in hand",
+      "networking": "Guests in conversation",
+      "hall": "The conference hall at Happo-en"
     }
   },
-  "redCarpetSection": {
-    "heading": {
-      "line1": "XRP TOKYO 2026",
-      "line2": "RED CARPET GALA",
-      "line3": "VIP AFTER PARTY."
-    },
-    "meta": "7th April 2026 | 6F HALL HAKU | Main Building",
-    "description": "XRP Tokyo is a global conference focused on the XRP Ledger ecosystem, institutional blockchain adoption, and real-world on-chain use cases.",
-    "ctaLabel": "VIP PASS TICKET"
-  },
-  "highlightsSection": {
-    "kicker": "Highlights",
-    "title": "XRP Tokyo Highlights"
-  },
-  "journeySection": {
-    "heading": "THE JOURNEY BEGINS",
-    "subtext": "Join us in Tokyo for the most influential XRP event of 2026.",
-    "primaryCta": "VIP Pass Ticket",
-    "secondaryCta": "Get Ticket"
-  },
-  "speakerSection": {
-    "title": "Speakers",
-    "comingSoon": "Speakers will be announced soon."
-  },
-  "sponsorSection": {
-    "title": "Sponsors",
-    "comingSoon": "Coming Soon"
+  "closing": {
+    "kicker": "2027",
+    "title": "XRP Tokyo 2027 updates",
+    "lead": "Follow us on X to hear first when dates, venue and tickets are announced.",
+    "mark": "また、東京で。"
   },
   "footer": {
-    "copyright": "© 2026 XRP Tokyo",
-    "poweredBy": "Powered by XRPL Japan"
-  },
-  "agenda": {
-    "floorNumbers": "5,6",
-    "floor": "Floor",
-    "dayTimeLine1": "Day",
-    "dayTimeLine2": "Time",
-    "eventDate": "April 7th",
-    "eventTime": "09:00 ~ 17:30",
-    "vipAfterParty": "VIP After Party",
-    "vipTime": "19:00 ~ 21:00",
-    "title": "Agenda",
-    "disclaimer": "Changes may occur to the agenda content. Please refer to this website for the latest information.",
-    "moderator": "Moderator"
+    "copyright": "© 2027 XRP Tokyo",
+    "poweredBy": "Powered by XRPL Japan",
+    "followX": "Follow on X",
+    "followLinkedIn": "Follow on LinkedIn",
+    "thanks2026": "Our thanks for 2026"
   },
   "giveaway": {
     "kicker": "Thank You",
@@ -98,5 +69,33 @@
     "closing": "XRPL Japan / Asia Web3 Alliance JAPAN",
     "close": "See You in Tokyo",
     "closeAlt": "また東京で"
+  },
+  "program": {
+    "kicker": "Program",
+    "title": "One day, April 7",
+    "lead": "On the 5th and 6th floors of Happo-en, from doors at 9:00 to the after party that closed at 21:00. Every session of the day, in order.",
+    "moderator": "Moderator",
+    "chapters": {
+      "morning": "Morning",
+      "afternoon": "Afternoon",
+      "night": "Evening"
+    }
+  },
+  "sponsors": {
+    "kicker": "Sponsors",
+    "title": "Sponsors and partners",
+    "lead": "XRP Tokyo 2026 was made possible by the support of {count} sponsors and partners.",
+    "tiers": {
+      "title": "Title",
+      "platinum": "Platinum",
+      "gold": "Gold",
+      "silver": "Silver",
+      "bronze": "Bronze",
+      "research": "Research",
+      "supporter": "Supporter",
+      "media": "Media",
+      "education": "Education",
+      "community": "Community"
+    }
   }
 }

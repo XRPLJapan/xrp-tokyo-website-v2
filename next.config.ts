@@ -1,4 +1,4 @@
-import { NextConfig } from "next";
+import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
 
 const nextConfig: NextConfig = {
@@ -9,6 +9,12 @@ const nextConfig: NextConfig = {
         hostname: "framerusercontent.com",
       },
     ],
+  },
+  // 2026 のプログラムは /2026 に統合した
+  async redirects() {
+    return [
+      { source: "/agenda", destination: "/2026#program", permanent: true },
+    ];
   },
   async headers() {
     return [

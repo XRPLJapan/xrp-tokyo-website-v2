@@ -1,5 +1,8 @@
 export interface AgendaItem {
-  time: string;
+  /** 開始時刻（24 時間表記 "HH:MM"） */
+  start: string;
+  /** 終了時刻（24 時間表記）。開場など終わりのない項目は省略 */
+  end?: string;
   title: string;
   titleJa?: string;
   track?: string;
@@ -11,26 +14,26 @@ export interface AgendaItem {
 }
 
 export const AGENDA_ITEMS: AgendaItem[] = [
-   {
-    time: "09:00 AM",
+  {
+    start: "09:00",
     title: "Registration & Exhibition Booths Open",
     titleJa: "受付・展示ブース開場",
     track: "Opening",
     speakerNames: [],
-    notice:
-      "Register, grab your kit, and dive into our exhibitor booths!",
-    noticeJa:
-      "受付・キット配布後、展示ブースをお楽しみください。",
+    notice: "Register, grab your kit, and dive into our exhibitor booths!",
+    noticeJa: "受付・キット配布後、展示ブースをお楽しみください。",
   },
   {
-    time: "10:30 AM - 10:35 AM",
+    start: "10:30",
+    end: "10:35",
     title: "Welcome Note",
     titleJa: "ウェルカムノート",
     track: "Keynote",
     speakerNames: ["Mai Furukawa"],
   },
   {
-    time: "10:35 AM - 11:00 AM",
+    start: "10:35",
+    end: "11:00",
     title:
       "Scaling the Internet of Value with XRP: Building the Next Global Financial Infrastructure",
     titleJa:
@@ -40,11 +43,11 @@ export const AGENDA_ITEMS: AgendaItem[] = [
     moderatorNames: ["Dave McCombs"],
   },
   {
-    time: "11:05 AM - 11:35 AM",
+    start: "11:05",
+    end: "11:35",
     title:
       "The Future of Money: How Stablecoins, and Tokenized Deposits Are Reshaping the Global Financial System",
-    titleJa:
-      "マネーの未来：ステーブルコインとトークン化預金が変える世界金融",
+    titleJa: "マネーの未来：ステーブルコインとトークン化預金が変える世界金融",
     track: "Panel",
     speakerNames: [
       "Tomohiko Kondo",
@@ -55,14 +58,16 @@ export const AGENDA_ITEMS: AgendaItem[] = [
     moderatorNames: ["Ryo Sakai"],
   },
   {
-    time: "11:40 AM - 11:55 AM",
+    start: "11:40",
+    end: "11:55",
     title: "When Capital Commits",
     titleJa: "When Capital Commits",
     track: "Keynote",
     speakerNames: ["Meg Nakamura"],
   },
   {
-    time: "11:55 AM - 12:25 PM",
+    start: "11:55",
+    end: "12:25",
     title:
       "Institutional Blockchain Adoption : From Pilot to Production: How Banks Are Building the Next Financial Infrastructure with Blockchain",
     titleJa:
@@ -72,17 +77,18 @@ export const AGENDA_ITEMS: AgendaItem[] = [
     moderatorNames: ["Noriaki Yagi"],
   },
   {
-    time: "12:30 PM - 1:00 PM",
+    start: "12:30",
+    end: "13:00",
     title:
       "Connecting Japan and Global Capital: The Future of Web3 Investment and Expansion",
-    titleJa:
-      "日本と世界資本をつなぐ：Web3投資とグローバル展開の未来",
+    titleJa: "日本と世界資本をつなぐ：Web3投資とグローバル展開の未来",
     track: "Panel",
     speakerNames: ["SungMo Park", "Meg Nakamura", "Takuya Sugiyama"],
     moderatorNames: ["Yusuke Takezawa"],
   },
   {
-    time: "1:00 PM - 1:25 PM",
+    start: "13:00",
+    end: "13:25",
     title:
       "Tokenized Payments for the Tourism Economy: Real-World Implementation",
     titleJa: "観光経済のトークン決済：実装の現場",
@@ -91,49 +97,52 @@ export const AGENDA_ITEMS: AgendaItem[] = [
     moderatorNames: ["Mai Furukawa"],
   },
   {
-    time: "1:25 PM - 1:35 PM",
-    title:
-      "The Future of RLUSD as Envisioned by SBI VC Trade",
+    start: "13:25",
+    end: "13:35",
+    title: "The Future of RLUSD as Envisioned by SBI VC Trade",
     titleJa: "SBIVCトレードが描くRLUSDの未来",
     track: "Keynote",
     speakerNames: ["Tomohiko Kondo"],
   },
   {
-    time: "1:35 PM - 1:45 PM",
+    start: "13:35",
+    end: "13:45",
     title:
       "International Cooperation in Digital Assets: Strengthening U.S.–Japan Collaboration",
-    titleJa:
-      "デジタル資産の国際協力：日米連携の強化",
+    titleJa: "デジタル資産の国際協力：日米連携の強化",
     track: "Fireside",
     speakerNames: ["Cody Carbone"],
     moderatorNames: ["Hinza Asif"],
   },
   {
-    time: "1:50 PM - 2:10 PM",
+    start: "13:50",
+    end: "14:10",
     title: "International Element Exchange: A Datavault AI Technology",
     titleJa: "国際元素取引：Datavault AI テクノロジー",
     track: "Keynote",
     speakerNames: ["Nathaniel T. Bradley"],
   },
   {
-    time: "2:15 PM - 2:45 PM",
+    start: "14:15",
+    end: "14:45",
     title:
       "The Institutional Future of RWA Tokenization through Security Tokens",
-    titleJa:
-      "セキュリティトークンによるRWAトークン化の機関投資家向け未来",
+    titleJa: "セキュリティトークンによるRWAトークン化の機関投資家向け未来",
     track: "Panel",
     speakerNames: ["Taisuke Isono", "Eiji Kobayashi", "Masa Kikuchi"],
     moderatorNames: ["Eri Ishiyama"],
   },
   {
-    time: "2:50 PM - 3:00 PM",
+    start: "14:50",
+    end: "15:00",
     title: "Growing the XRPL Ecosystem",
     titleJa: "XRPLエコシステムの成長",
     track: "Keynote",
     speakerNames: ["Christina Chan"],
   },
   {
-    time: "3:05 PM - 3:30 PM",
+    start: "15:05",
+    end: "15:30",
     title:
       "Building on XRPL: Global Developers and the Next Wave of Blockchain Innovation",
     titleJa:
@@ -148,14 +157,16 @@ export const AGENDA_ITEMS: AgendaItem[] = [
     moderatorNames: ["Cyrus Cruz"],
   },
   {
-    time: "3:35 PM - 3:45 PM",
+    start: "15:35",
+    end: "15:45",
     title: "Doppler Finance: Powering Institutional Adoption on XRPL",
     titleJa: "Doppler Finance：XRPLにおける機関投資家向け採用",
     track: "Keynote",
     speakerNames: ["Rox Park"],
   },
   {
-    time: "3:50 PM - 4:20 PM",
+    start: "15:50",
+    end: "16:20",
     title:
       "From Real Assets to Digital Infrastructure: How Institutions Are Building the Next Financial System",
     titleJa:
@@ -165,15 +176,16 @@ export const AGENDA_ITEMS: AgendaItem[] = [
     moderatorNames: ["Fumihiro Arasawa"],
   },
   {
-    time: "4:25 PM - 4:35 PM",
-    title:
-      "The Internet of Value for the Agentic Economy",
+    start: "16:25",
+    end: "16:35",
+    title: "The Internet of Value for the Agentic Economy",
     titleJa: "エージェント経済のためのインターネット・オブ・バリュー",
     track: "Keynote",
-    speakerNames: ["Alexis Sirkia","Steven Zeiler"],
+    speakerNames: ["Alexis Sirkia", "Steven Zeiler"],
   },
   {
-    time: "4:40 PM - 5:10 PM",
+    start: "16:40",
+    end: "17:10",
     title: "Japan’s XRPL Ecosystem: Local Innovation and Global Opportunities",
     titleJa: "日本のXRPLエコシステム：ローカルイノベーションとグローバル機会",
     track: "Panel",
@@ -187,7 +199,8 @@ export const AGENDA_ITEMS: AgendaItem[] = [
     moderatorNames: ["Tatsuya Kohrogi"],
   },
   {
-    time: "5:15 PM - 5:23 PM",
+    start: "17:15",
+    end: "17:23",
     title:
       "Introducing the Endowed Chair for Blockchain Innovation at the University of Tokyo",
     titleJa: "東京大学ブロックチェーンイノベーション寄付講座 活動紹介",
@@ -195,17 +208,21 @@ export const AGENDA_ITEMS: AgendaItem[] = [
     speakerNames: ["Kyohei Shibano"],
   },
   {
-    time: "5:23 PM - 5:35 PM",
+    start: "17:23",
+    end: "17:35",
     title: "XRP Tokyo 2026: Our Journey Ahead",
     titleJa: "XRP Tokyo 2026：これからの展望",
     track: "Closing Remarks",
     speakerNames: ["Mai Furukawa", "Hinza Asif"],
   },
   {
-    time: "7:00 PM - 9:00 PM",
+    start: "19:00",
+    end: "21:00",
     title: "VIP After Party at 6th Floor, Happo-en",
     titleJa: "VIPアフターパーティー（八芳園6階）",
     track: "Private Event",
-    speakerNames: ["VIP After Party"],
+    speakerNames: [],
+    notice: "Invitation only.",
+    noticeJa: "招待制",
   },
 ];
