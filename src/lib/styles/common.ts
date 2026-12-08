@@ -12,11 +12,10 @@ export const SECTION_STYLES = {
   /** セクション見出し（h2） */
   heading:
     "text-3xl font-semibold leading-[1.15] tracking-tight text-foreground sm:text-4xl md:text-5xl",
-  /** 縦組みの明朝（セクションの印） */
-  /** 縦組みは行の高さ 1 だと明朝の字面が幅からはみ出すので 1.25 にする */
+  /** 縦組みの明朝（セクションの印）。行の高さ 1 だと明朝の字面が幅からはみ出すので 1.25 にする */
   tate: "tate font-mincho font-extrabold leading-[1.25] tracking-[0.06em] text-foreground",
-  /** 見出し下のリード文 */
-  lead: "text-base leading-relaxed text-ink-muted [word-break:auto-phrase] md:text-lg",
+  /** 見出し下のリード文。文の区切りは components/layout/lead.tsx */
+  lead: "text-base leading-relaxed text-ink-muted md:text-lg",
 } as const;
 
 /** 写真・顔写真の枠。暗い写真が地に溶けないよう 1px の内側線を引く（角丸は使う側で付ける） */

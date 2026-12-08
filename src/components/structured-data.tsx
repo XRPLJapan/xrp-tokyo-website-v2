@@ -20,7 +20,7 @@ export function StructuredData() {
     eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
     location: {
       "@type": "Place",
-      name: EVENT_INFO.location,
+      name: EVENT_INFO.venue ?? EVENT_INFO.location,
       url: EVENT_INFO.locationUrl ?? undefined,
     },
     organizer: {

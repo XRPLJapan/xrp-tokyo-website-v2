@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Sentences } from "@/components/layout/sentences";
+import { Lead } from "@/components/layout/lead";
 import { SECTION_STYLES } from "@/lib/styles/common";
 import { cn } from "@/lib/utils";
 
@@ -27,7 +27,7 @@ type SectionHeaderProps = {
   index: string;
   kicker: string;
   title: ReactNode;
-  lead?: ReactNode;
+  lead?: string;
   /** 見出しの要素。ページの主見出しにするときは h1 */
   titleAs?: "h1" | "h2";
   /** 右端に縦組みの明朝で置く印（「記録」など）。装飾なので読み上げない。lg 以上のみ */
@@ -53,14 +53,10 @@ export function SectionHeader({
         <Title className={cn(SECTION_STYLES.heading, "mt-5")}>{title}</Title>
       </div>
       {lead ? (
-        <p
-          className={cn(
-            SECTION_STYLES.lead,
-            mark ? "lg:col-span-4" : "lg:col-span-5",
-          )}
-        >
-          {typeof lead === "string" ? <Sentences text={lead} /> : lead}
-        </p>
+        <Lead
+          text={lead}
+          className={mark ? "lg:col-span-4" : "lg:col-span-5"}
+        />
       ) : null}
       {mark ? (
         <span

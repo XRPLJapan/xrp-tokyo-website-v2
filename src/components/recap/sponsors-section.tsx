@@ -6,30 +6,29 @@ import type { Sponsor } from "@/lib/site-data";
 import { SECTION_STYLES } from "@/lib/styles/common";
 import { cn } from "@/lib/utils";
 
-/** 表示順。上位 Tier ほどロゴを大きく（列を少なく）する */
-/**
- * ロゴ枠の大きさ。上位ほど大きく見せる（タイトルは 1 社を幅いっぱい、プラチナは 2 列）。
- * ロゴの元画像は幅 300〜500px ほどなので、余白で表示幅を抑えて引き伸ばさない
- */
-const FRAME = {
-  title: {
-    box: "aspect-[2/1] p-8 sm:aspect-[3/1] sm:px-[24%] sm:py-14",
-    sizes: "(min-width: 640px) 520px, 80vw",
-  },
-  platinum: {
-    box: "aspect-[2/1] p-4 sm:p-12",
-    sizes: "(min-width: 640px) 380px, 40vw",
-  },
-  default: {
-    box: "aspect-[2/1] p-3.5",
-    sizes: "(min-width: 1024px) 200px, 30vw",
-  },
-} as const;
-type FrameSize = keyof typeof FRAME;
+type Frame = { box: string; sizes: string };
 
-const TIER_ORDER: { tier: Tier; cols: string; frame?: FrameSize }[] = [
-  { tier: Tier.Title, cols: "grid-cols-1", frame: "title" },
-  { tier: Tier.Platinum, cols: "grid-cols-2", frame: "platinum" },
+/**
+ * Tier の表示順と、ロゴの並べ方・枠。上位ほど大きく見せる（タイトルは 1 社を幅いっぱい、プラチナは 2 列）。
+ * ロゴの元画像は幅 300〜500px ほどなので、余白で表示幅を抑えて引き伸ばさない。
+ * sizes は lg（Tier 名が左に 200px 出る）とそれ未満（Tier 名が上）で幅が変わる
+ */
+const FRAME_TITLE: Frame = {
+  box: "aspect-[2/1] p-8 sm:aspect-[3/1] sm:px-[24%] sm:py-14",
+  sizes: "(min-width: 1024px) 490px, (min-width: 640px) 52vw, 80vw",
+};
+const FRAME_PLATINUM: Frame = {
+  box: "aspect-[2/1] p-4 sm:p-12",
+  sizes: "(min-width: 1024px) 370px, (min-width: 640px) 30vw, 40vw",
+};
+const FRAME_DEFAULT: Frame = {
+  box: "aspect-[2/1] p-3.5",
+  sizes: "(min-width: 1024px) 200px, 30vw",
+};
+
+const TIER_ORDER: { tier: Tier; cols: string; frame?: Frame }[] = [
+  { tier: Tier.Title, cols: "grid-cols-1", frame: FRAME_TITLE },
+  { tier: Tier.Platinum, cols: "grid-cols-2", frame: FRAME_PLATINUM },
   { tier: Tier.Gold, cols: "grid-cols-3 sm:grid-cols-4" },
   { tier: Tier.Silver, cols: "grid-cols-3 sm:grid-cols-4" },
   { tier: Tier.Bronze, cols: "grid-cols-3 sm:grid-cols-5" },
@@ -50,7 +49,7 @@ export async function SponsorsSection({
 }) {
   const t = await getTranslations("sponsors");
 
-  const groups = TIER_ORDER.map(({ tier, cols, frame = "default" }) => ({
+  const groups = TIER_ORDER.map(({ tier, cols, frame = FRAME_DEFAULT }) => ({
     tier,
     cols,
     frame,
@@ -95,16 +94,10 @@ export async function SponsorsSection({
 }
 
 /** スポンサーロゴの枠。リンクがあれば hover で 2px 浮いて枠線が明るくなる */
-function SponsorLogo({
-  sponsor,
-  frame,
-}: {
-  sponsor: Sponsor;
-  frame: FrameSize;
-}) {
+function SponsorLogo({ sponsor, frame }: { sponsor: Sponsor; frame: Frame }) {
   const className = cn(
     "relative flex w-full items-center justify-center overflow-hidden rounded-md border transition-[transform,border-color] duration-150 ease-out",
-    FRAME[frame].box,
+    frame.box,
     sponsor.forceWhiteBackground
       ? "border-transparent bg-white"
       : "border-line bg-foreground/[0.03]",
@@ -125,7 +118,7 @@ function SponsorLogo({
           src={sponsor.logo}
           alt={sponsor.name}
           fill
-          sizes={FRAME[frame].sizes}
+          sizes={frame.sizes}
           className={cn(
             "object-contain",
             sponsor.whiteLogo && "brightness-0 invert",

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import type { CSSProperties } from "react";
 import { SealMark } from "@/components/brand/seal-mark";
-import { Sentences } from "@/components/layout/sentences";
+import { Lead } from "@/components/layout/lead";
 import { PrimaryCtaLink } from "@/components/primary-cta-link";
 import { EventStatus } from "@/components/section/hero/event-status";
 import { EVENT_INFO } from "@/lib/constants";
@@ -84,12 +84,11 @@ export async function Hero() {
             {t("title")}
             <span className="text-ink-muted">{t("titleAccent")}</span>
           </h1>
-          <p
+          <Lead
+            text={t("lead")}
             style={delay(0.42)}
-            className="enter-rise mt-6 max-w-[34em] text-base leading-relaxed text-foreground/80 [word-break:auto-phrase] md:text-lg"
-          >
-            <Sentences text={t("lead")} />
-          </p>
+            className="enter-rise mt-6 max-w-[34em] text-foreground/80"
+          />
           <div style={delay(0.46)} className="enter-rise mt-8 lg:mt-10">
             <EventStatus />
           </div>
