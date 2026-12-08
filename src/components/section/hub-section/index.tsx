@@ -24,7 +24,7 @@ function HubImages() {
         <div className="col-span-2">
           <HubImageFrame className="aspect-[16/9]">
             <Image
-              src="/hub1.png"
+              src="/images/hub/hub-1.webp"
               alt="Conference hall"
               fill
               className="object-cover"
@@ -36,7 +36,7 @@ function HubImages() {
 
         <HubImageFrame className="aspect-[4/3]">
           <Image
-            src="/hub2.png"
+            src="/images/hub/hub-2.webp"
             alt="Venue"
             fill
             className="object-cover"
@@ -46,7 +46,7 @@ function HubImages() {
 
         <HubImageFrame className="aspect-[4/3]">
           <Image
-            src="/hub3.png"
+            src="/images/hub/hub-3.webp"
             alt="Community"
             fill
             className="object-cover"
@@ -170,7 +170,7 @@ export function HubSection({ variant = "textLeft" }: HubSectionProps) {
               <div className="col-span-2">
                 <HubImageFrame className="aspect-[16/9]">
                   <Image
-                    src="/redcarpet1img.webp"
+                    src="/images/hub/red-carpet-1.webp"
                     alt="Red carpet wall"
                     fill
                     className="object-cover"
@@ -181,7 +181,7 @@ export function HubSection({ variant = "textLeft" }: HubSectionProps) {
 
               <HubImageFrame className="aspect-[4/3]">
                 <Image
-                  src="/rcarpet2.png"
+                  src="/images/hub/red-carpet-2.webp"
                   alt="Networking"
                   fill
                   className="object-cover"
@@ -191,7 +191,7 @@ export function HubSection({ variant = "textLeft" }: HubSectionProps) {
 
               <HubImageFrame className="aspect-[4/3]">
                 <Image
-                  src="/rcarpet3.png"
+                  src="/images/hub/red-carpet-3.webp"
                   alt="VIP after party"
                   fill
                   className="object-cover"

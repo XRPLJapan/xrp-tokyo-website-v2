@@ -38,7 +38,7 @@ export function Hero() {
       id="hero"
       className="relative min-h-screen md:min-h-[calc(100vh-4rem)] overflow-hidden flex items-start md:items-center bg-[#050505] pt-14 md:pt-0"
     >
-      <div className="absolute inset-0 z-0 bg-[url('/herobackground.png')] bg-cover bg-center bg-no-repeat opacity-40" />
+      <div className="absolute inset-0 z-0 bg-[url('/images/hero/hero-bg.webp')] bg-cover bg-center bg-no-repeat opacity-40" />
       <div className="absolute inset-0 z-0 flex items-center justify-center">
         <HeroNeonSvg
           filterId="neonBlur-hero"
@@ -89,7 +89,7 @@ export function Hero() {
             <div className="w-full lg:w-[85%] mx-auto overflow-hidden rounded-xl">
               <div className="block md:hidden">
                 <Image
-                  src="/xrp-header-mobile1.png"
+                  src="/images/hero/hero-mobile.webp"
                   alt="XRP Tokyo 2026"
                   width={800}
                   height={1200}
@@ -100,7 +100,7 @@ export function Hero() {
               </div>
               <div className="hidden md:block">
                 <Image
-                  src="/headerinternalimagedesktop4.png"
+                  src="/images/hero/hero-desktop.webp"
                   alt="XRP Tokyo 2026"
                   width={1920}
                   height={800}

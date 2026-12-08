@@ -34,7 +34,7 @@ export function NextSection() {
       <div
         className="absolute inset-0 bg-no-repeat"
         style={{
-          backgroundImage: "url('/footerbackgroundimage.png')",
+          backgroundImage: "url('/images/next/next-bg.webp')",
           backgroundSize: "100% 100%",
           backgroundPosition: "center",
         }}

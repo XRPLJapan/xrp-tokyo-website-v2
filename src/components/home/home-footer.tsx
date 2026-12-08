@@ -36,7 +36,7 @@ export function HomeFooter() {
       >
         <div className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight">
           <Image
-            src="/logo-dark.svg"
+            src="/images/brand/logo-dark.svg"
             alt="XRP Tokyo 2026"
             width={140}
             height={24}
