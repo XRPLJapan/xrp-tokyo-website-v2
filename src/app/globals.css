@@ -1,6 +1,9 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
+/* .claude/skills 内のクラス名を CSS に含めない */
+@source not "../../.claude";
+
 @custom-variant dark (&:is(.dark *));
 
 :root {

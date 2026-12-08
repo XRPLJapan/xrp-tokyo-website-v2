@@ -13,7 +13,7 @@ XRP Tokyo 2026 のイベントサイト。ダークトーンの Web3 イベン�
 | `pnpm lint` | Biome（lint + import 整理チェック） |
 | `pnpm format` | Biome で整形 |
 
-テストはない。変更後は `pnpm lint` と `pnpm build` が通ることを確認する。ESLint / Prettier は入っていない（Biome のみ）。
+テストはない。変更後は `pnpm build` が通ることを確認する。`pnpm lint` は既存コードのエラーが残っていて現状失敗するため、変更したファイルを `pnpm exec biome check <files>` で確認し、新しいエラーを増やさないこと。ESLint / Prettier は入っていない（Biome のみ）。
 
 ## スタック
 
