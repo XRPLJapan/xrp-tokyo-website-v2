@@ -1,92 +1,52 @@
 {
   "header": {
-    "sponsor": "Join us",
-    "getTicket": "チケット",
-    "openMenu": "メニューを開く",
+    "home": "XRP Tokyo トップへ",
     "followOnX": "Xでフォロー",
     "selectLanguage": "言語を選択",
-    "giveaway": "お礼",
-    "about": "概要",
-    "agenda": "プログラム",
-    "highlights": "ハイライト",
-    "speakers": "スピーカー",
-    "sponsors": "スポンサー"
+    "recap": "2026 の記録"
+  },
+  "cta": {
+    "getTicket": "チケットを購入する",
+    "followUpdates": "X で最新情報を受け取る",
+    "becomeSponsor": "スポンサーについて問い合わせる",
+    "seeRecap": "2026 の様子を見る"
   },
   "hero": {
-    "getTicket": "チケット購入"
+    "comingSoon": "Coming Soon",
+    "presents": "XRPL Japan presents",
+    "title": "アジア最大級の XRP カンファレンス、",
+    "titleAccent": "東京で。",
+    "lead": "XRP Ledger の決済・RWA・DeFi を、開発者・企業・投資家が語り合う。日程・会場・チケットは決まり次第お知らせします。"
   },
-  "eventOverview": {
-    "title": "About",
-    "heading": {
-      "line1": "アジア最大級XRPカンファレンス",
-      "line2Before": "XRPの無限の可能性を",
-      "glitchWord": "体感",
-      "line2After": "せよ。"
-    },
-    "content": {
-      "paragraph1": "暗号資産XRPは、その圧倒的な送金速度とコスト効率、そして環境負荷の低さにより、長年にわたりグローバルな「価値のインターネット」を実現するブリッジ通貨として世界中で採用されてきました。今、その役割は国際送金の枠を大きく超え、機関投資家による採用やRWA（現実資産）のトークン化、そしてDeFiといった新たな金融領域へと急速にその有用性を拡大させています。",
-      "paragraph2": "XRP Tokyo 2026は、この「XRP」が切り拓く未来を共有し、共に創り上げるための日本最大級のカンファレンスです。XRPの信頼性とスケーラビリティを支える基盤「XRP Ledger」の最新技術やロードマップを軸に、エコシステムを牽引する国内外のトップリーダー、開発者、企業が東京・八芳園に集結します。",
-      "paragraph3": "本イベントは、XRPを愛するコミュニティとビジネスリーダーが交差する熱気ある場です。XRPの真価と可能性を再確認し、次世代の金融インフラを担う最前線の知見を得ることで、参加者一人ひとりにとって新たな機会やプロジェクトが生まれる、記念すべき一日となるでしょう。"
-    }
-  },
-  "hubSection": {
-    "heading": {
-      "line1": "東京・八芳園で",
-      "line2": "XRP の最前線を",
-      "line3": "体感できる1日間"
-    },
-    "subheading": "アジア最速で成長するXRP特化型ブロックチェーンカンファレンス",
-    "description": "XRP TokyoはXRP Ledgerエコシステム、機関投資家のブロックチェーン導入、そして実社会でのオンチェーン活用に焦点を当てた国際カンファレンスです。",
+  "recap": {
+    "kicker": "2026 Recap",
+    "title": "XRP Tokyo 2026 の記録",
+    "lead": "2026年4月7日、東京・八芳園。朝のカンファレンスから夜の VIP アフターパーティーまで、国内外から 3,000 人以上が集まりました。",
+    "mark": "記録",
     "stats": {
-      "attendees": "参加者",
-      "sessions": "登壇",
-      "sponsors": "スポンサー"
+      "attendees": "来場者",
+      "speakers": "スピーカー",
+      "sponsors": "スポンサー・パートナー"
+    },
+    "alt": {
+      "crowd": "VIP アフターパーティーの会場に集まった参加者",
+      "conversation": "グラスを手に話す参加者",
+      "networking": "談笑する参加者たち",
+      "hall": "八芳園のカンファレンスホール"
     }
   },
-  "redCarpetSection": {
-    "heading": {
-      "line1": "XRP TOKYO 2026",
-      "line2": "レッドカーペット・ガラ",
-      "line3": "VIPアフターパーティー"
-    },
-    "meta": "2026年4月7日 | 6F HALL HAKU | 本館",
-    "description": "XRP TokyoはXRP Ledgerエコシステム、機関投資家のブロックチェーン導入、そして実社会でのオンチェーン活用に焦点を当てた国際カンファレンスです。",
-    "ctaLabel": "VIPパスチケット"
-  },
-  "highlightsSection": {
-    "kicker": "ハイライト",
-    "title": "XRP Tokyo ハイライト"
-  },
-  "journeySection": {
-    "heading": "物語はここから動き出す",
-    "subtext": "2026年、東京で開催されるアジア最大級のXRPカンファレンスに、ぜひご参加ください。",
-    "primaryCta": "VIPパスチケット",
-    "secondaryCta": "チケット購入"
-  },
-  "speakerSection": {
-    "title": "Speakers",
-    "comingSoon": "スピーカーは順次発表予定です。"
-  },
-  "sponsorSection": {
-    "title": "Sponsors",
-    "comingSoon": "Coming Soon"
+  "closing": {
+    "kicker": "2027",
+    "title": "XRP Tokyo 2027 の最新情報",
+    "lead": "X をフォローすると、日程・会場・チケットの発表をいち早く受け取れます。",
+    "mark": "また、東京で。"
   },
   "footer": {
-    "copyright": "© 2026 XRP Tokyo",
-    "poweredBy": "Powered by XRPL Japan"
-  },
-  "agenda": {
-    "floorNumbers": "5,6",
-    "floor": "階",
-    "dayTimeLine1": "日",
-    "dayTimeLine2": "時",
-    "eventDate": "4月7日",
-    "eventTime": "09:00 ~ 17:30",
-    "vipAfterParty": "VIPアフターパーティー",
-    "vipTime": "19:00 ~ 21:00",
-    "title": "アジェンダ",
-    "disclaimer": "プログラム内容は変更になる場合があります。最新情報は当サイトをご確認ください。",
-    "moderator": "モデレーター"
+    "copyright": "© 2027 XRP Tokyo",
+    "poweredBy": "Powered by XRPL Japan",
+    "followX": "X でフォロー",
+    "followLinkedIn": "LinkedIn でフォロー",
+    "thanks2026": "2026 のお礼メッセージ"
   },
   "giveaway": {
     "kicker": "Thank You",
@@ -98,5 +58,33 @@
     "closing": "XRPL Japan / Asia Web3 Alliance JAPAN 一同",
     "close": "また東京で",
     "closeAlt": "See You in Tokyo"
+  },
+  "program": {
+    "kicker": "Program",
+    "title": "4月7日の一日",
+    "lead": "八芳園 5・6 階で、9 時の開場から 21 時のアフターパーティーまで。登壇したセッションを時刻順に残しています。",
+    "moderator": "モデレーター",
+    "chapters": {
+      "morning": "午前",
+      "afternoon": "午後",
+      "night": "夜"
+    }
+  },
+  "sponsors": {
+    "kicker": "Sponsors",
+    "title": "2026 年を支えた企業・団体",
+    "lead": "XRP Tokyo 2026 は、{count} の企業・団体の協賛と協力で開催しました。",
+    "tiers": {
+      "title": "タイトル",
+      "platinum": "プラチナ",
+      "gold": "ゴールド",
+      "silver": "シルバー",
+      "bronze": "ブロンズ",
+      "research": "リサーチ",
+      "supporter": "サポーター",
+      "media": "メディア",
+      "education": "教育",
+      "community": "コミュニティ"
+    }
   }
 }

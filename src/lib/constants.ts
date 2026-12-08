@@ -2,14 +2,32 @@
  * イベント情報の定数定義
  */
 
-export const EVENT_INFO = {
-  startDateIso: "2026-04-07T09:00:00+09:00",
-  endDateIso: "2026-04-07T17:30:00+09:00",
-  location: "東京・八芳園",
-  locationUrl: "https://happo-en.com/",
+/**
+ * 今回（2027）の開催情報。未確定の項目は null にしておき、確定したらここだけ書き換える。
+ * - startDateIso / endDateIso が null の間は JSON-LD（Event）を出力しない
+ * - ticketUrl が null の間はチケット CTA の代わりに X フォロー CTA を出す（src/components/primary-cta-link.tsx）
+ */
+export const EVENT_INFO: {
+  year: number;
+  startDateIso: string | null;
+  endDateIso: string | null;
+  location: string;
+  locationUrl: string | null;
+  host: string;
+  ticketUrl: string | null;
+} = {
+  year: 2027,
+  startDateIso: null,
+  endDateIso: null,
+  location: "東京",
+  locationUrl: null,
   host: "XRPL Japan",
-  ticketUrl: "https://www.teamz.co.jp/tickets?utm_source=xrp",
-  vipAfterPartyUrl: "https://luma.com/da2ucul1",
+  ticketUrl: null,
+};
+
+/** 前回（2026）の開催実績。/2026 の記録ページで使う */
+export const PAST_EVENT = {
+  attendees: "3,000+",
 } as const;
 
 export const SOCIAL_LINKS = {
@@ -29,16 +47,6 @@ export const LOCALES = [
 export type Locale = (typeof LOCALES)[number]["code"];
 
 /**
- * アニメーション遅延時間の定数（ミリ秒）
- */
-export const ANIMATION_DELAYS = {
-  immediate: 0,
-  short: 100,
-  medium: 150,
-  long: 300,
-} as const;
-
-/**
  * サイトの基本情報
  * 本番: https://xrp-tokyo.io
  * OGP など絶対URLはここを参照。vercel.app は dev へリダイレクトするため使用しない。
@@ -51,14 +59,14 @@ export const SITE_URL =
  */
 export const METADATA = {
   ja: {
-    title: "XRP Tokyo 2026",
+    title: "XRP Tokyo 2027",
     description:
-      "「XRP Tokyo 2026」は、XRPL Japanが主催する日本最大級のXRPイベント。TEAMZ Web3/AI Summit 2026のタイトルスポンサーイベントとして東京・八芳園で開催され、XRP LedgerのRWA・決済・DeFi・NFTをテーマに、国内外のリーダー・開発者・投資家・企業が集結する公式サイトです。",
+      "「XRP Tokyo 2027」は、XRPL Japanが主催するアジア最大級のXRPカンファレンス。2027年に東京で開催予定です。XRP Ledgerの決済・RWA・DeFiをテーマに、国内外の開発者・企業・投資家が集まります。日程・会場・チケット情報は順次公開します。",
   },
   en: {
-    title: "XRP Tokyo 2026",
+    title: "XRP Tokyo 2027",
     description:
-      "Official website for XRP Tokyo event held on April 7, 2026 at Happo-en, Tokyo. An official event hosted by XRPL Japan.",
+      "Official website of XRP Tokyo 2027, Asia's largest XRP conference hosted by XRPL Japan, coming to Tokyo in 2027. Payments, RWA and DeFi on the XRP Ledger. Dates, venue and tickets will be announced here.",
   },
 } as const;
 
@@ -66,4 +74,3 @@ export const METADATA = {
  * OGP画像のパス
  */
 export const OG_IMAGE_PATH = "/ogp.jpg";
-

@@ -1,20 +1,30 @@
 import type { Metadata } from "next";
-import { SITE_URL, METADATA, OG_IMAGE_PATH, type Locale } from "./constants";
+import { type Locale, METADATA, OG_IMAGE_PATH, SITE_URL } from "./constants";
+
+type PageOverrides = {
+  /** ページのパス（"/2026" など）。canonical と OG の url に使う */
+  path?: string;
+  title?: string;
+  description?: string;
+};
 
 /**
- * ロケールに応じたメタデータを生成
+ * ロケールに応じたメタデータを生成。下層ページは path / title / description を渡す
  */
-export function getMetadata(locale: Locale): Metadata {
-  const metadata = METADATA[locale];
+export function getMetadata(
+  locale: Locale,
+  { path = "/", ...overrides }: PageOverrides = {},
+): Metadata {
+  const metadata = { ...METADATA[locale], ...overrides };
   const alternateLocale = locale === "ja" ? "en" : "ja";
-  const currentUrl = `${SITE_URL}/`;
+  const currentUrl = `${SITE_URL}${path}`;
   const ogImageUrl = `${SITE_URL}${OG_IMAGE_PATH}`;
 
   const keywords =
     locale === "ja"
       ? [
           "XRP Tokyo",
-          "XRP Tokyo 2026",
+          "XRP Tokyo 2027",
           "XRPL Japan",
           "XRP Ledger",
           "RWA",
@@ -28,7 +38,7 @@ export function getMetadata(locale: Locale): Metadata {
         ]
       : [
           "XRP Tokyo",
-          "XRP Tokyo 2026",
+          "XRP Tokyo 2027",
           "XRPL Japan",
           "XRP Ledger",
           "RWA",

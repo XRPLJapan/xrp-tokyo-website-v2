@@ -47,3 +47,6 @@ scripts/fetch-speakers-sample.mjs
 # accidental downloads / personal files
 public/partners/community/Downloads/
 *:Zone.Identifier
+
+# デザインスキル（taste-skill）の作業フォルダ
+.taste-skill/

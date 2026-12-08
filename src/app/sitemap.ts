@@ -1,10 +1,10 @@
-import { MetadataRoute } from "next";
+import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/constants";
 
 /**
  * sitemap.xmlを生成
  * 検索エンジンにサイト構造を伝える
- * （Cookie ベース i18n のため URL は / と /agenda のみ）
+ * （Cookie ベース i18n のため URL は / と /2026 のみ。/agenda は /2026 へリダイレクト）
  */
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = SITE_URL;
@@ -18,10 +18,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1.0,
     },
     {
-      url: `${baseUrl}/agenda`,
+      url: `${baseUrl}/2026`,
       lastModified,
-      changeFrequency: "weekly",
-      priority: 0.8,
+      changeFrequency: "monthly",
+      priority: 0.6,
     },
   ];
 }

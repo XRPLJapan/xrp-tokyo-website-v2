@@ -1,23 +1,19 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { useLenis } from "lenis/react";
-import { subscribeScroll } from "@/lib/lenis-scroll";
+import { useEffect, useState } from "react";
 
 /**
- * スクロールしたかどうかを監視するカスタムフック
- * @param threshold スクロール閾値（ピクセル）
- * @returns スクロールしているかどうか
+ * ページが threshold（px）より下までスクロールされているか
  */
-export function useScrolled(threshold: number = 100) {
+export function useScrolled(threshold = 100) {
   const [isScrolled, setIsScrolled] = useState(false);
-  const lenis = useLenis();
 
   useEffect(() => {
-    return subscribeScroll(lenis, (scrollY) => {
-      setIsScrolled(scrollY > threshold);
-    });
-  }, [lenis, threshold]);
+    const update = () => setIsScrolled(window.scrollY > threshold);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, [threshold]);
 
   return isScrolled;
 }

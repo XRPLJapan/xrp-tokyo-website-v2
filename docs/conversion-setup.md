@@ -47,11 +47,17 @@ gtag('event', 'conversion', {
 
 ### 2.3 呼び出し箇所
 
+2027 リデザイン（2026-12-08）で、チケット CTA はすべて `src/components/primary-cta-link.tsx` の `PrimaryCtaLink` に集約した。`trackTicketButtonClick` はこのコンポーネント内でだけ呼ぶ。
+
 | コンポーネント | 場所（button_location） |
 |----------------|---------------------------|
-| `section/hero/index.tsx` | hero_image_link（チケット画像リンク） |
-| `header.tsx` | header_icon, header_text, header_mobile_menu |
+| `section/hero/index.tsx` | hero |
+| `home/closing-section.tsx`（`/2026` のみ） | closing |
 | `mobile-ticket-button.tsx` | mobile_fixed |
+
+> 旧値 `hero_image_link` / `header_icon` / `header_text` / `header_mobile_menu` は廃止。`header` も 2026-12-08 にヘッダーの CTA を外したため使われていない。GA の探索やレポートでこれらの値に依存している場合は更新すること。
+
+**チケット URL が未定の間**（`EVENT_INFO.ticketUrl === null`）は、同じ場所に X フォローのボタンが出る。こちらは `follow_x_click` イベントだけを送り、**広告コンバージョンは送らない**。スポンサー問い合わせボタンは `sponsor_inquiry_click`（コンバージョンなし）。
 
 **判定**: ✅ チケット系 CTA はすべて `trackTicketButtonClick` 経由でコンバージョン送信されている。
 

@@ -2,34 +2,39 @@ import { EVENT_INFO, OG_IMAGE_PATH, SITE_URL } from "@/lib/constants";
 
 /**
  * イベント情報の構造化データ（JSON-LD）を生成
- * Schema.org Event schemaを使用
+ * Schema.org Event schemaを使用。
+ * Event は startDate が必須のため、日程が未確定（null）の間は出力しない。
  */
 export function StructuredData() {
+  if (!EVENT_INFO.startDateIso) return null;
+
+  const name = `XRP Tokyo ${EVENT_INFO.year}`;
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "Event",
-    name: "XRP Tokyo 2026",
-    description:
-      "「XRP Tokyo 2026」は、XRPL Japanが主催する日本最大級のXRPイベント。TEAMZ Web3/AI Summit 2026のタイトルスポンサーイベントとして東京・八芳園で開催され、XRP LedgerのRWA・決済・DeFi・NFTをテーマに、国内外のリーダー・開発者・投資家・企業が集結します。",
+    name,
+    description: `「${name}」は、XRPL Japanが主催するアジア最大級のXRPカンファレンス。XRP Ledgerの決済・RWA・DeFiをテーマに、国内外の開発者・企業・投資家が集まります。`,
     startDate: EVENT_INFO.startDateIso,
-    endDate: EVENT_INFO.endDateIso,
+    endDate: EVENT_INFO.endDateIso ?? undefined,
     eventStatus: "https://schema.org/EventScheduled",
     eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
     location: {
       "@type": "Place",
       name: EVENT_INFO.location,
-      url: EVENT_INFO.locationUrl,
+      url: EVENT_INFO.locationUrl ?? undefined,
     },
     organizer: {
       "@type": "Organization",
       name: EVENT_INFO.host,
       url: SITE_URL,
     },
-    offers: {
-      "@type": "Offer",
-      url: EVENT_INFO.ticketUrl,
-      availability: "https://schema.org/InStock",
-    },
+    offers: EVENT_INFO.ticketUrl
+      ? {
+          "@type": "Offer",
+          url: EVENT_INFO.ticketUrl,
+          availability: "https://schema.org/InStock",
+        }
+      : undefined,
     image: `${SITE_URL}${OG_IMAGE_PATH}`,
     url: SITE_URL,
   };
@@ -37,6 +42,7 @@ export function StructuredData() {
   return (
     <script
       type="application/ld+json"
+      // biome-ignore lint/security/noDangerouslySetInnerHtml: JSON-LD
       dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
     />
   );
