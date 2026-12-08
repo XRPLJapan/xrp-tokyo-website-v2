@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Sentences } from "@/components/layout/sentences";
 import { SECTION_STYLES } from "@/lib/styles/common";
 import { cn } from "@/lib/utils";
 
@@ -58,7 +59,7 @@ export function SectionHeader({
             mark ? "lg:col-span-4" : "lg:col-span-5",
           )}
         >
-          {lead}
+          {typeof lead === "string" ? <Sentences text={lead} /> : lead}
         </p>
       ) : null}
       {mark ? (

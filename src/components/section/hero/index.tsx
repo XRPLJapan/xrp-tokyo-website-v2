@@ -2,6 +2,7 @@ import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import type { CSSProperties } from "react";
 import { SealMark } from "@/components/brand/seal-mark";
+import { Sentences } from "@/components/layout/sentences";
 import { PrimaryCtaLink } from "@/components/primary-cta-link";
 import { EVENT_INFO } from "@/lib/constants";
 import { toKanjiYear } from "@/lib/kanji-year";
@@ -84,9 +85,9 @@ export async function Hero() {
           </h1>
           <p
             style={delay(0.42)}
-            className="enter-rise mt-6 max-w-[34em] text-base leading-relaxed text-foreground/80 md:text-lg"
+            className="enter-rise mt-6 max-w-[34em] text-base leading-relaxed text-foreground/80 [word-break:auto-phrase] md:text-lg"
           >
-            {t("lead")}
+            <Sentences text={t("lead")} />
           </p>
           <div
             style={delay(0.5)}

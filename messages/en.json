@@ -62,7 +62,7 @@
   "program": {
     "kicker": "Program",
     "title": "One day, April 7",
-    "lead": "On the 5th and 6th floors of Happo-en, from doors at 9:00 to the after party at 21:00. Every session, in the order it ran.",
+    "lead": "On the 5th and 6th floors of Happo-en, from doors at 9:00 to the after party that closed at 21:00. Every session of the day, in order.",
     "moderator": "Moderator",
     "chapters": {
       "morning": "Morning",
@@ -72,8 +72,8 @@
   },
   "sponsors": {
     "kicker": "Sponsors",
-    "title": "Sponsors of XRP Tokyo 2026",
-    "lead": "XRP Tokyo 2026 was made possible by {count} sponsors and partners.",
+    "title": "Sponsors and partners",
+    "lead": "XRP Tokyo 2026 was made possible by the support of {count} sponsors and partners.",
     "tiers": {
       "title": "Title",
       "platinum": "Platinum",

@@ -1,6 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import { SealMark } from "@/components/brand/seal-mark";
 import { SectionKicker } from "@/components/layout/section-header";
+import { Sentences } from "@/components/layout/sentences";
 import { PrimaryCtaLink, SponsorCtaLink } from "@/components/primary-cta-link";
 import { SECTION_STYLES } from "@/lib/styles/common";
 import { cn } from "@/lib/utils";
@@ -34,7 +35,7 @@ export async function ClosingSection({ index }: { index: string }) {
             {t("title")}
           </h2>
           <p className={cn(SECTION_STYLES.lead, "mt-6 max-w-xl")}>
-            {t("lead")}
+            <Sentences text={t("lead")} />
           </p>
           <div className="mt-10 flex flex-col gap-3 sm:flex-row">
             <PrimaryCtaLink location="closing" />

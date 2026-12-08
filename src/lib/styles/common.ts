@@ -16,7 +16,7 @@ export const SECTION_STYLES = {
   /** 縦組みは行の高さ 1 だと明朝の字面が幅からはみ出すので 1.25 にする */
   tate: "tate font-mincho font-extrabold leading-[1.25] tracking-[0.06em] text-foreground",
   /** 見出し下のリード文 */
-  lead: "text-base leading-relaxed text-ink-muted md:text-lg",
+  lead: "text-base leading-relaxed text-ink-muted [word-break:auto-phrase] md:text-lg",
 } as const;
 
 /** 写真・顔写真の枠。暗い写真が地に溶けないよう 1px の内側線を引く（角丸は使う側で付ける） */

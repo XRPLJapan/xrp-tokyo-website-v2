@@ -7,9 +7,29 @@ import { SECTION_STYLES } from "@/lib/styles/common";
 import { cn } from "@/lib/utils";
 
 /** 表示順。上位 Tier ほどロゴを大きく（列を少なく）する */
-const TIER_ORDER: { tier: Tier; cols: string }[] = [
-  { tier: Tier.Title, cols: "grid-cols-2 sm:grid-cols-3" },
-  { tier: Tier.Platinum, cols: "grid-cols-2 sm:grid-cols-3" },
+/**
+ * ロゴ枠の大きさ。上位ほど大きく見せる（タイトルは 1 社を幅いっぱい、プラチナは 2 列）。
+ * ロゴの元画像は幅 300〜500px ほどなので、余白で表示幅を抑えて引き伸ばさない
+ */
+const FRAME = {
+  title: {
+    box: "aspect-[2/1] p-8 sm:aspect-[3/1] sm:px-[24%] sm:py-14",
+    sizes: "(min-width: 640px) 520px, 80vw",
+  },
+  platinum: {
+    box: "aspect-[2/1] p-4 sm:p-12",
+    sizes: "(min-width: 640px) 380px, 40vw",
+  },
+  default: {
+    box: "aspect-[2/1] p-3.5",
+    sizes: "(min-width: 1024px) 200px, 30vw",
+  },
+} as const;
+type FrameSize = keyof typeof FRAME;
+
+const TIER_ORDER: { tier: Tier; cols: string; frame?: FrameSize }[] = [
+  { tier: Tier.Title, cols: "grid-cols-1", frame: "title" },
+  { tier: Tier.Platinum, cols: "grid-cols-2", frame: "platinum" },
   { tier: Tier.Gold, cols: "grid-cols-3 sm:grid-cols-4" },
   { tier: Tier.Silver, cols: "grid-cols-3 sm:grid-cols-4" },
   { tier: Tier.Bronze, cols: "grid-cols-3 sm:grid-cols-5" },
@@ -30,9 +50,10 @@ export async function SponsorsSection({
 }) {
   const t = await getTranslations("sponsors");
 
-  const groups = TIER_ORDER.map(({ tier, cols }) => ({
+  const groups = TIER_ORDER.map(({ tier, cols, frame = "default" }) => ({
     tier,
     cols,
+    frame,
     items: sponsors.filter((s) => s.tier === tier),
   })).filter((group) => group.items.length > 0);
 
@@ -61,7 +82,7 @@ export async function SponsorsSection({
               <ul className={cn("grid gap-3", group.cols)}>
                 {group.items.map((sponsor) => (
                   <li key={`${sponsor.name}-${sponsor.logo ?? ""}`}>
-                    <SponsorLogo sponsor={sponsor} />
+                    <SponsorLogo sponsor={sponsor} frame={group.frame} />
                   </li>
                 ))}
               </ul>
@@ -74,9 +95,16 @@ export async function SponsorsSection({
 }
 
 /** スポンサーロゴの枠。リンクがあれば hover で 2px 浮いて枠線が明るくなる */
-function SponsorLogo({ sponsor }: { sponsor: Sponsor }) {
+function SponsorLogo({
+  sponsor,
+  frame,
+}: {
+  sponsor: Sponsor;
+  frame: FrameSize;
+}) {
   const className = cn(
-    "relative flex aspect-[2/1] w-full items-center justify-center overflow-hidden rounded-md border p-3.5 transition-[transform,border-color] duration-150 ease-out",
+    "relative flex w-full items-center justify-center overflow-hidden rounded-md border transition-[transform,border-color] duration-150 ease-out",
+    FRAME[frame].box,
     sponsor.forceWhiteBackground
       ? "border-transparent bg-white"
       : "border-line bg-foreground/[0.03]",
@@ -97,7 +125,7 @@ function SponsorLogo({ sponsor }: { sponsor: Sponsor }) {
           src={sponsor.logo}
           alt={sponsor.name}
           fill
-          sizes="(min-width: 1024px) 200px, 30vw"
+          sizes={FRAME[frame].sizes}
           className={cn(
             "object-contain",
             sponsor.whiteLogo && "brightness-0 invert",
