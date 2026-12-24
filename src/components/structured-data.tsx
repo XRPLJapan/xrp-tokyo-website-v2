@@ -8,7 +8,7 @@ import { EVENT_INFO, OG_IMAGE_PATH, SITE_URL } from "@/lib/constants";
 export function StructuredData() {
   if (!EVENT_INFO.startDateIso) return null;
 
-  const name = `XRP Tokyo ${EVENT_INFO.year}`;
+  const name = `XRP TOKYO ${EVENT_INFO.year}`;
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "Event",

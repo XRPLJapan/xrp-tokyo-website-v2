@@ -25,8 +25,8 @@ export function getMetadata(
   const keywords =
     locale === "ja"
       ? [
-          "XRP Tokyo",
-          "XRP Tokyo 2027",
+          "XRP TOKYO",
+          "XRP TOKYO 2027",
           "XRPL Japan",
           "XRP Ledger",
           "RWA",
@@ -39,8 +39,8 @@ export function getMetadata(
           "TEAMZ Summit",
         ]
       : [
-          "XRP Tokyo",
-          "XRP Tokyo 2027",
+          "XRP TOKYO",
+          "XRP TOKYO 2027",
           "XRPL Japan",
           "XRP Ledger",
           "RWA",
@@ -86,7 +86,7 @@ export function getMetadata(
       type: "website",
       locale: locale === "ja" ? "ja_JP" : "en_US",
       alternateLocale: alternateLocale === "ja" ? "ja_JP" : "en_US",
-      siteName: "XRP Tokyo",
+      siteName: "XRP TOKYO",
     },
     twitter: {
       card: "summary_large_image",

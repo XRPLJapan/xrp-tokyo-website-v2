@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-XRP Tokyo のイベントサイト（2027 年版・Coming Soon 期間）。Coming Soon だけのティザー（`/`）と、2026 年の記録（`/2026`。旧 `/agenda` のプログラムを統合）の 2 ページ。`/agenda` は `/2026#program` へ恒久リダイレクト（`next.config.ts`）。
+XRP TOKYO のイベントサイト（2027 年版・Coming Soon 期間）。Coming Soon だけのティザー（`/`）と、2026 年の記録（`/2026`。旧 `/agenda` のプログラムを統合）の 2 ページ。`/agenda` は `/2026#program` へ恒久リダイレクト（`next.config.ts`）。
 
 ## コマンド
 
@@ -55,6 +55,7 @@ Next.js 16（App Router）/ React 19 / TypeScript / Tailwind CSS v4（`src/app/g
 
 - 対応ロケールは `ja`（デフォルト）/ `en`。**URL にロケールは含めない**（`/[locale]` ルートはない）。Cookie `locale` から `src/i18n/request.ts` で決定し、クライアント側は localStorage と同期
 - UI 文言は必ず `messages/ja.json` と `messages/en.json` の両方に追加する。ハードコードしない
+- イベント名は大文字の「XRP TOKYO」で統一する（"XRP Tokyo" と書かない）。URL・パッケージ名の `xrp-tokyo` はそのまま
 - データ側の日本語は `nameJa` / `roleJa` / `companyJa` / `titleJa` などの `*Ja` フィールドで持ち、`pickLocalizedString()`（`src/lib/i18n-fields.ts`）で選ぶ
 
 ## 注意点

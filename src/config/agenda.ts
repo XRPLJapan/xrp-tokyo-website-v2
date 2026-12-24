@@ -210,8 +210,8 @@ export const AGENDA_ITEMS: AgendaItem[] = [
   {
     start: "17:23",
     end: "17:35",
-    title: "XRP Tokyo 2026: Our Journey Ahead",
-    titleJa: "XRP Tokyo 2026：これからの展望",
+    title: "XRP TOKYO 2026: Our Journey Ahead",
+    titleJa: "XRP TOKYO 2026：これからの展望",
     track: "Closing Remarks",
     speakerNames: ["Mai Furukawa", "Hinza Asif"],
   },
