@@ -6,19 +6,21 @@ type PageOverrides = {
   path?: string;
   title?: string;
   description?: string;
+  /** OGP 画像のパス（1200x630 の JPEG）。省略時はサイト共通の画像 */
+  imagePath?: string;
 };
 
 /**
- * ロケールに応じたメタデータを生成。下層ページは path / title / description を渡す
+ * ロケールに応じたメタデータを生成。下層ページは path / title / description / imagePath を渡す
  */
 export function getMetadata(
   locale: Locale,
-  { path = "/", ...overrides }: PageOverrides = {},
+  { path = "/", imagePath = OG_IMAGE_PATH, ...overrides }: PageOverrides = {},
 ): Metadata {
   const metadata = { ...METADATA[locale], ...overrides };
   const alternateLocale = locale === "ja" ? "en" : "ja";
   const currentUrl = `${SITE_URL}${path}`;
-  const ogImageUrl = `${SITE_URL}${OG_IMAGE_PATH}`;
+  const ogImageUrl = `${SITE_URL}${imagePath}`;
 
   const keywords =
     locale === "ja"

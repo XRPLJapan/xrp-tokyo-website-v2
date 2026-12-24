@@ -47,7 +47,7 @@ Next.js 16（App Router）/ React 19 / TypeScript / Tailwind CSS v4（`src/app/g
 
 - 置き場所: `images/<セクション>/`（highlights, giveaway, brand）、`speakers/`、`sponsors/<tier>/`、`partners/<種別>/`。ルート直下は `data.json` と `ogp.jpg` のみ
 - ファイル名は小文字の kebab-case・ASCII のみ。空白・日本語・連番サフィックス（`logo1.webp`）は使わない
-- ラスター画像は **WebP**・長辺 1600px 以内（写真 quality 80、ロゴ 90）。例外は `ogp.jpg`（SNS クローラ向け）。ベクターは SVG のまま
+- ラスター画像は **WebP**・長辺 1600px 以内（写真 quality 80、ロゴ 90）。例外は `ogp.jpg` と `images/brand/ogp-2026.jpg`（SNS クローラ向け）。ベクターは SVG のまま
 - スピーカーは人名（`taro-yamada.webp`）、スポンサー・パートナーは組織名（`ripple.webp`）
 - 差し替え時は旧ファイルを残さず削除する
 

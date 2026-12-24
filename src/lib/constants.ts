@@ -81,3 +81,6 @@ export const METADATA = {
  * OGP画像のパス
  */
 export const OG_IMAGE_PATH = "/ogp.jpg";
+
+/** 2026 の記録（/2026）の OGP 画像 */
+export const OG_IMAGE_PATH_2026 = "/images/brand/ogp-2026.jpg";
