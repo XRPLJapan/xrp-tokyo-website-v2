@@ -11,6 +11,9 @@
     "becomeSponsor": "Ask about sponsorship",
     "seeRecap": "See the 2026 recap"
   },
+  "splash": {
+    "skip": "Skip"
+  },
   "hero": {
     "comingSoon": "Coming Soon",
     "presents": "XRPL Japan presents",

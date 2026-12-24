@@ -25,7 +25,7 @@ Next.js 16（App Router）/ React 19 / TypeScript / Tailwind CSS v4（`src/app/g
 
 - `src/app/` — `page.tsx`（トップ）、`2026/`、`api/speakers/`（外部サイト向け CORS 付き JSON API）、`sitemap.ts` / `robots.ts`
 - `src/components/section/hero` — トップの Coming Soon ティザー（2026 の内容は載せない）
-- `src/components/splash/coming-soon-splash.tsx` — トップを開いたとき同じタブで 1 回だけ出るスプラッシュ（約 2.4 秒、クリック・キーでスキップ、動きを減らす設定・JS なしでは出ない）。表示の切り替えは React の外（インラインスクリプト + data-*）で行い、ヒーローの登場は `--splash-delay` で幕が上がるまで遅らせる
+- `src/components/splash/coming-soon-splash.tsx` — トップを開いたとき同じタブで 1 回だけ流れるオープニング動画（`public/videos/opening-{wide,tall}.mp4`、無音 6.7 秒。クリック・キーでスキップ。動きを減らす設定・データ節約・遅い回線・JS なしでは出ず、2 秒で再生が始まらなければ本編へ進む）。表示の切り替えは React の外（インラインスクリプト + data-*）で行い、ヒーローの登場は `--enter-state` で幕が上がるまで止める
 - `src/components/recap/*` — `/2026` の各セクション（recap-intro = 数字と写真、program-section = 午前・午後・夜のプログラム、sponsors-section = Tier 別の全スポンサー）
 - 締めは `src/components/home/closing-section.tsx`（`/2026` のみ）、全ページ共通のフッターは `site-footer.tsx`。セクション番号（01〜04）はページ側で `index` として渡す
 - デザイン: 墨の黒（`--background`）＋生成りの文字（`--foreground`）＋赤の角印（`src/components/brand/seal-mark.tsx`）、ワードマーク（`brand/wordmark.tsx`）。縦組みの明朝（`.tate` / `font-mincho` / `SECTION_STYLES.tate`）は装飾の印だけに使い、本文・見出しは Geist。ネオンの発光・グロー・点滅は使わない
@@ -45,7 +45,7 @@ Next.js 16（App Router）/ React 19 / TypeScript / Tailwind CSS v4（`src/app/g
 
 ## public/ の画像
 
-- 置き場所: `images/<セクション>/`（highlights, giveaway, brand）、`speakers/`、`sponsors/<tier>/`、`partners/<種別>/`。ルート直下は `data.json` と `ogp.jpg` のみ
+- 置き場所: `images/<セクション>/`（highlights, giveaway, brand）、`speakers/`、`sponsors/<tier>/`、`partners/<種別>/`。動画は `videos/`。ルート直下は `data.json` と `ogp.jpg` のみ
 - ファイル名は小文字の kebab-case・ASCII のみ。空白・日本語・連番サフィックス（`logo1.webp`）は使わない
 - ラスター画像は **WebP**・長辺 1600px 以内（写真 quality 80、ロゴ 90）。例外は `ogp.jpg` と `images/brand/ogp-2026.jpg`（SNS クローラ向け）。ベクターは SVG のまま
 - スピーカーは人名（`taro-yamada.webp`）、スポンサー・パートナーは組織名（`ripple.webp`）
