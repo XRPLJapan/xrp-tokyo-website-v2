@@ -213,7 +213,7 @@ function GiveawayDialogContent({
                   >
                     <Image
                       src="/images/giveaway/toushindai.webp"
-                      alt="XRP Tokyo 2026"
+                      alt="XRP TOKYO 2026"
                       width={1200}
                       height={1500}
                       sizes="(max-width: 640px) 150px, 170px"

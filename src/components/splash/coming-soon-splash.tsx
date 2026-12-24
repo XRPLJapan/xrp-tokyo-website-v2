@@ -41,7 +41,7 @@ export function ComingSoonSplash() {
     <span class="splash-city tate">東京</span>
     <span class="splash-seal">${seal}</span>
   </div>
-  <p class="splash-caption"><span class="splash-rule"></span><span class="splash-name">XRP Tokyo ${EVENT_INFO.year}</span></p>
+  <p class="splash-caption"><span class="splash-rule"></span><span class="splash-name">XRP TOKYO ${EVENT_INFO.year}</span></p>
 </div><script>${SCRIPT}</script>`;
 
   return (

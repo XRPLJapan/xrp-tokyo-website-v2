@@ -1,6 +1,6 @@
-# XRP Tokyo 2026 Website
+# XRP TOKYO 2026 Website
 
-A high-end, dark Web3 event website for **XRP Tokyo 2026**.  
+A high-end, dark Web3 event website for **XRP TOKYO 2026**.  
 Built with Next.js, TypeScript, Tailwind CSS, and next-intl.
 
 ## Features

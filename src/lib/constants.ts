@@ -66,14 +66,14 @@ export const SITE_URL =
  */
 export const METADATA = {
   ja: {
-    title: "XRP Tokyo 2027",
+    title: "XRP TOKYO 2027",
     description:
-      "「XRP Tokyo 2027」は、XRPL Japanが主催するアジア最大級のXRPカンファレンス。2027年に東京で開催予定です。XRP Ledgerの決済・RWA・DeFiをテーマに、国内外の開発者・企業・投資家が集まります。日程・会場・チケット情報は順次公開します。",
+      "「XRP TOKYO 2027」は、XRPL Japanが主催するアジア最大級のXRPカンファレンス。2027年に東京で開催予定です。XRP Ledgerの決済・RWA・DeFiをテーマに、国内外の開発者・企業・投資家が集まります。日程・会場・チケット情報は順次公開します。",
   },
   en: {
-    title: "XRP Tokyo 2027",
+    title: "XRP TOKYO 2027",
     description:
-      "Official website of XRP Tokyo 2027, Asia's largest XRP conference hosted by XRPL Japan, coming to Tokyo in 2027. Payments, RWA and DeFi on the XRP Ledger. Dates, venue and tickets will be announced here.",
+      "Official website of XRP TOKYO 2027, Asia's largest XRP conference hosted by XRPL Japan, coming to Tokyo in 2027. Payments, RWA and DeFi on the XRP Ledger. Dates, venue and tickets will be announced here.",
   },
 } as const;
 
@@ -81,3 +81,6 @@ export const METADATA = {
  * OGP画像のパス
  */
 export const OG_IMAGE_PATH = "/ogp.jpg";
+
+/** 2026 の記録（/2026）の OGP 画像 */
+export const OG_IMAGE_PATH_2026 = "/images/brand/ogp-2026.jpg";

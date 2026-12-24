@@ -6,6 +6,7 @@ import { MobileTicketButton } from "@/components/mobile-ticket-button";
 import { ProgramSection } from "@/components/recap/program-section";
 import { RecapIntro } from "@/components/recap/recap-intro";
 import { SponsorsSection } from "@/components/recap/sponsors-section";
+import { OG_IMAGE_PATH_2026 } from "@/lib/constants";
 import { getServerLocale } from "@/lib/locale-server";
 import { getMetadata } from "@/lib/metadata";
 import { loadSiteData } from "@/lib/site-data";
@@ -17,6 +18,7 @@ export async function generateMetadata(): Promise<Metadata> {
     path: "/2026",
     title: t("title"),
     description: t("lead"),
+    imagePath: OG_IMAGE_PATH_2026,
   });
 }
 

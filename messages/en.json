@@ -1,6 +1,6 @@
 {
   "header": {
-    "home": "XRP Tokyo home",
+    "home": "XRP TOKYO home",
     "followOnX": "Follow on X",
     "selectLanguage": "Select language",
     "recap": "2026 Recap"
@@ -31,7 +31,7 @@
   },
   "recap": {
     "kicker": "2026 Recap",
-    "title": "XRP Tokyo 2026 in review",
+    "title": "XRP TOKYO 2026 in review",
     "lead": "April 7, 2026 at Happo-en, Tokyo. From the morning keynotes to the VIP after party, more than 3,000 people joined us.",
     "mark": "記録",
     "stats": {
@@ -48,12 +48,12 @@
   },
   "closing": {
     "kicker": "2027",
-    "title": "XRP Tokyo 2027 updates",
+    "title": "XRP TOKYO 2027 updates",
     "lead": "Follow us on X to hear first when dates, venue and tickets are announced.",
     "mark": "また、東京で。"
   },
   "footer": {
-    "copyright": "© 2027 XRP Tokyo",
+    "copyright": "© 2027 XRP TOKYO",
     "poweredBy": "Powered by XRPL Japan",
     "followX": "Follow on X",
     "followLinkedIn": "Follow on LinkedIn",
@@ -63,7 +63,7 @@
     "kicker": "Thank You",
     "title": "From the Bottom of Our Hearts",
     "titleAlt": "心より御礼申し上げます",
-    "message": "To everyone who attended, the sponsors who made this possible, the speakers who shared their invaluable insights, those who supported us from afar, and everyone who amplified our event on social media — the entire XRP Tokyo team extends our deepest gratitude.\n\nThe day we built together is an irreplaceable treasure for the XRP community.",
+    "message": "To everyone who attended, the sponsors who made this possible, the speakers who shared their invaluable insights, those who supported us from afar, and everyone who amplified our event on social media — the entire XRP TOKYO team extends our deepest gratitude.\n\nThe day we built together is an irreplaceable treasure for the XRP community.",
     "altLanguageLabel": "日本語",
     "messageAlt": "ご来場いただいた皆さま、スポンサーとしてご支援くださった企業の皆さま、スピーカーとして貴重な知見を共有してくださった皆さま、遠方から温かい応援をいただいた皆さま、そしてSNSでイベントを盛り上げてくださったすべての皆さまに、運営チーム一同、心より感謝申し上げます。\n\n皆さまと共に創り上げたこの一日は、XRPコミュニティにとってかけがえのない財産です。",
     "closing": "XRPL Japan / Asia Web3 Alliance JAPAN",
@@ -84,7 +84,7 @@
   "sponsors": {
     "kicker": "Sponsors",
     "title": "Sponsors and partners",
-    "lead": "XRP Tokyo 2026 was made possible by the support of {count} sponsors and partners.",
+    "lead": "XRP TOKYO 2026 was made possible by the support of {count} sponsors and partners.",
     "tiers": {
       "title": "Title",
       "platinum": "Platinum",

@@ -75,7 +75,7 @@ export async function Hero() {
               "enter-rise mt-8 lg:mt-10 [@media(max-height:500px)]:mt-0",
             )}
           >
-            XRP Tokyo {EVENT_INFO.year} — {t("comingSoon")}
+            XRP TOKYO {EVENT_INFO.year} — {t("comingSoon")}
           </p>
           <h1
             style={delay(0.35)}

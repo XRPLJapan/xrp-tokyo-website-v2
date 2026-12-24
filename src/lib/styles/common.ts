@@ -22,7 +22,7 @@ export const SECTION_STYLES = {
 export const MEDIA_FRAME =
   "overflow-hidden bg-surface-raised outline outline-1 -outline-offset-1 outline-foreground/10";
 
-/** XRP Tokyo ブランドカラー（globals.css --brand-* と対応） */
+/** XRP TOKYO ブランドカラー（globals.css --brand-* と対応） */
 export const BRAND_STYLES = {
   giveawayAccentLine:
     "h-[3px] bg-gradient-to-r from-transparent via-brand/60 to-transparent",
