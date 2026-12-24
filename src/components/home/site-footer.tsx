@@ -30,12 +30,7 @@ export async function SiteFooter() {
           "flex flex-col gap-6 py-8 md:flex-row md:items-center md:justify-between",
         )}
       >
-        <div className="flex items-center gap-3">
-          <Wordmark
-            alt={`XRP Tokyo ${EVENT_INFO.year}`}
-            yearClassName="text-foreground/50"
-          />
-        </div>
+        <Wordmark alt={`XRP Tokyo ${EVENT_INFO.year}`} />
 
         <div className="flex items-center gap-2">
           {socials.map(({ href, label, Icon }) => (

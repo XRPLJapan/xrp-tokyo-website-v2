@@ -42,10 +42,10 @@ export function Header() {
       >
         <Link
           href="/"
-          className="flex shrink-0 items-center gap-2 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground/70"
+          className="flex shrink-0 items-center rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground/70"
           aria-label={t("home")}
         >
-          <Wordmark alt="" priority yearClassName="text-brand-text" />
+          <Wordmark alt="" priority />
         </Link>
 
         <div className="flex items-center gap-1">
